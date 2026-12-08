@@ -1,33 +1,33 @@
 import type { Metadata } from "next";
 import {
-  Cinzel,
-  JetBrains_Mono,
-  Newsreader,
-  Plus_Jakarta_Sans,
+  Forum,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Spectral,
 } from "next/font/google";
 import "./globals.css";
 
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
+const forum = Forum({
+  variable: "--font-forum",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "400",
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const spectral = Spectral({
+  variable: "--font-spectral",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${cinzel.variable} ${newsreader.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${forum.variable} ${spectral.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-surface text-on-surface font-body selection:bg-primary/30 selection:text-on-surface">
         {children}

@@ -113,13 +113,13 @@
   --color-ring: var(--ring);
 
   /* Typography Families */
-  --font-headline: var(--font-cinzel), serif;
-  --font-narrative: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-body: var(--font-jakarta), system-ui, sans-serif;
-  --font-title: var(--font-jakarta), system-ui, sans-serif;
-  --font-label: var(--font-jakarta), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-headline: var(--font-forum), Georgia, serif;
+  --font-narrative: var(--font-spectral), Georgia, serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-body: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-title: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-label: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
 
   /* Stitch Radii */
   --radius-sm: 6px;
@@ -130,5 +130,5 @@
 body {
   background-color: var(--surface);
   color: var(--on-surface);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
 }

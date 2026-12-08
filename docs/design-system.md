@@ -35,12 +35,12 @@ Especificação visual oficial extraída e sincronizada com os protótipos valid
 
 ---
 
-## 3. Tipografia (4 Famílias)
+## 3. Tipografia (4 Famílias — Direção Arquitetônica & Editorial)
 
-1. **`Cinzel` (`font-headline`):** Títulos de campanha, cabeçalhos de templo e nomes de capítulos (`24px`/`32px` e `18px`/`24px`, peso `600`–`700`).
-2. **`Newsreader` (`font-narrative`):** Prosa literária do Mestre IA para leitura longa confortável (`17px`/`28px` e `15px`/`24px`).
-3. **`Plus Jakarta Sans` (`font-body`, `font-title`, `font-label`):** Interface funcional, fichas, abas e botões (`11px` a `16px`).
-4. **`JetBrains Mono` (`font-mono` com `tabular-nums`):** Fórmulas de dados (`2d20kh1 + 5`), `CA`, `CD`, `HP`, latência e logs determinísticos.
+1. **`Forum` (`font-headline`):** Serifa de inspiração romana/arquitetônica mais sutil e autoral que fontes genéricas de fantasia; usada em títulos de campanha, cabeçalhos de templo e nomes de capítulos.
+2. **`Spectral` (`font-narrative`):** Serifa contemporânea com cortes angulares e excelente contraste no dark mode; usada na prosa literária do Mestre IA (suporte completo a itálicos para vozes e ênfases).
+3. **`IBM Plex Sans` (`font-body`, `font-title`, `font-label`):** Precisão técnica e editorial para fichas, menus, abas e botões (`11px` a `16px`).
+4. **`IBM Plex Mono` (`font-mono` com `tabular-nums`):** Fórmulas de dados (`2d20kh1 + 5`), `CA`, `CD`, `HP`, latência e logs determinísticos.
 
 ---
 
