@@ -2,6 +2,9 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from './auth/auth.module.js';
+import { BlueprintsModule } from './blueprints/blueprints.module.js';
+import { CampaignsModule } from './campaigns/campaigns.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 import { RulesetsModule } from './rulesets/rulesets.module.js';
@@ -21,6 +24,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     DatabaseModule,
     HealthModule,
     RulesetsModule,
+    AuthModule,
+    BlueprintsModule,
+    CampaignsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
