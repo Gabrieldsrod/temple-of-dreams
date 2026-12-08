@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple of Dreams — Criador de Ficha (D&amp;D 2024)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9973E',
+        'on-primary': '#0F0E0D',
+        'primary-container': '#281900',
+        'on-primary-container': '#FFDEAC',
+        'secondary': '#2E7D6B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#00382D',
+        'on-secondary-container': '#A4F2DB',
+        'surface': '#0F0E0D',
+        'surface-container-low': '#171513',
+        'surface-container': '#201D1A',
+        'surface-container-high': '#2A2622',
+        'on-surface': '#EAE3D5',
+        'on-surface-variant': '#9A9286',
+        'outline': '#685D4D',
+        'outline-variant': '#382F22',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'warning': '#D47A2A',
+        'on-warning': '#0F0E0D',
+        'warning-container': '#4E2600',
+        'on-warning-container': '#FFDCC4',
+        'mana': '#4B749F',
+        'on-mana': '#FFFFFF',
+        'mana-container': '#003257',
+        'on-mana-container': '#D0E4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'narrative': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'narrative-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'narrative-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabeçalho da Tela -->
+    <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../hub-campanhas/HubCampanhas.html" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Voltar ao Hub</span>
+        </a>
+        <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Criador de Ficha</span>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">D&amp;D 2024</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Toggle Bem Visível: Modo Guiado vs. Modo Livre (Homebrew) -->
+      <div class="flex items-center gap-gutter-sm">
+        <div role="group" aria-label="Modo de criação da ficha" class="inline-flex items-center gap-1 p-1 rounded-sm bg-surface-container border border-outline-variant">
+          <button type="button" id="mode-guided" data-creation-mode="guided" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+            <span>Modo Guiado (Regras Oficiais)</span>
+          </button>
+          <button type="button" id="mode-homebrew" data-creation-mode="homebrew" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">tune</span>
+            <span>Modo Livre (Homebrew)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Grade Principal de 3 Colunas -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_300px]">
+
+      <!-- Coluna Esquerda: Stepper Lateral -->
+      <aside aria-label="Etapas de criação do personagem" class="min-h-[1024px] lg:min-h-0 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Progresso da Ficha</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Etapa 4 de 7</span>
+        </div>
+
+        <nav aria-label="Stepper" class="flex flex-col gap-gutter-xs">
+          <!-- 1. Concluída -->
+          <div class="p-gutter-sm rounded-sm bg-surface-container/60 border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-secondary-container border border-secondary/50 text-on-secondary-container flex items-center justify-center font-mono text-mono-sm shrink-0">1</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Conceito &amp; Sistema</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">D&amp;D 2024 • Nível 1</span>
+            </div>
+          </div>
+
+          <!-- 2. Concluída -->
+          <div class="p-gutter-sm rounded-sm bg-surface-container/60 border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-secondary-container border border-secondary/50 text-on-secondary-container flex items-center justify-center font-mono text-mono-sm shrink-0">2</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Espécie</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Humano (Versátil)</span>
+            </div>
+          </div>
+
+          <!-- 3. Concluída -->
+          <div class="p-gutter-sm rounded-sm bg-surface-container/60 border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-secondary-container border border-secondary/50 text-on-secondary-container flex items-center justify-center font-mono text-mono-sm shrink-0">3</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Classe</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Paladino • Vigília</span>
+            </div>
+          </div>
+
+          <!-- 4. Ativa -->
+          <div aria-current="step" class="p-gutter-sm rounded-sm bg-surface-container border border-primary border-l-2 border-l-primary flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm shrink-0">4</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-primary truncate">Atributos</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface truncate">Distribuição e Origem</span>
+            </div>
+          </div>
+
+          <!-- 5. Pendente -->
+          <div class="p-gutter-sm rounded-sm border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-mono text-mono-sm shrink-0">5</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Perícias &amp; Magias</span>
+          </div>
+
+          <!-- 6. Pendente -->
+          <div class="p-gutter-sm rounded-sm border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-mono text-mono-sm shrink-0">6</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Equipamento</span>
+          </div>
+
+          <!-- 7. Pendente -->
+          <div class="p-gutter-sm rounded-sm border border-outline-variant flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-mono text-mono-sm shrink-0">7</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Resumo</span>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Área Central: Etapa 4 — Atributos -->
+      <main class="p-gutter-xl flex flex-col justify-between gap-gutter-xl min-w-0">
+        <div class="max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- Título da Etapa + Aviso de Modo -->
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Etapa 4 • Definição Mecânica</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Atributos do Personagem</h1>
+              <p id="mode-helper-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Modo Guiado ativo: valores seguem as regras oficiais de D&amp;D 2024 com bônus de Origem (+2 / +1).
+              </p>
+            </div>
+          </div>
+
+          <!-- Seletor de Método + Botão Rolar 4d6kh3 -->
+          <section class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Método de Geração</span>
+              <div role="group" aria-label="Método de geração de atributos" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-sm bg-surface-container border border-outline-variant">
+                <button type="button" data-attr-method="standard" class="px-gutter-md py-1 rounded-sm bg-surface-container-high text-primary font-label text-label-sm transition-colors duration-state-change">Array Padrão</button>
+                <button type="button" data-attr-method="pointbuy" class="px-gutter-md py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Compra de Pontos</button>
+                <button type="button" data-attr-method="roll" class="px-gutter-md py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Rolar 4d6kh3</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <span id="points-or-roll-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                15, 14, 13, 12, 10, 8
+              </span>
+              <button type="button" id="btn-roll-4d6" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">casino</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Rolar 4d6kh3</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Grade dos 6 Cards de Atributos -->
+          <section aria-label="Grade dos seis atributos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+
+            <!-- FOR -->
+            <article data-stat="str" class="p-gutter-lg rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Força</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">FOR</span>
+                </div>
+                <span data-stat-mod data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary bg-primary-container px-gutter-sm py-0.5 rounded-sm border border-primary/40 tabular-nums">+3</span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <button type="button" data-stat-dec="str" aria-label="Diminuir Força" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">-</button>
+                <span data-stat-total data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">17</span>
+                <button type="button" data-stat-inc="str" aria-label="Aumentar Força" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">+</button>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Base: <span data-stat-base>15</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container tabular-nums">Origem: +2</span>
+              </footer>
+            </article>
+
+            <!-- DES -->
+            <article data-stat="dex" class="p-gutter-lg rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Destreza</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DES</span>
+                </div>
+                <span data-stat-mod data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface bg-surface-container-high px-gutter-sm py-0.5 rounded-sm border border-outline-variant tabular-nums">+1</span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <button type="button" data-stat-dec="dex" aria-label="Diminuir Destreza" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">-</button>
+                <span data-stat-total data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">12</span>
+                <button type="button" data-stat-inc="dex" aria-label="Aumentar Destreza" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">+</button>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Base: <span data-stat-base>12</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Origem: +0</span>
+              </footer>
+            </article>
+
+            <!-- CON -->
+            <article data-stat="con" class="p-gutter-lg rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Constituição</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CON</span>
+                </div>
+                <span data-stat-mod data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary bg-primary-container px-gutter-sm py-0.5 rounded-sm border border-primary/40 tabular-nums">+2</span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <button type="button" data-stat-dec="con" aria-label="Diminuir Constituição" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">-</button>
+                <span data-stat-total data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">14</span>
+                <button type="button" data-stat-inc="con" aria-label="Aumentar Constituição" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">+</button>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Base: <span data-stat-base>13</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container tabular-nums">Origem: +1</span>
+              </footer>
+            </article>
+
+            <!-- INT -->
+            <article data-stat="int" class="p-gutter-lg rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Inteligência</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">INT</span>
+                </div>
+                <span data-stat-mod data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface-variant bg-surface-container-high px-gutter-sm py-0.5 rounded-sm border border-outline-variant tabular-nums">-1</span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <button type="button" data-stat-dec="int" aria-label="Diminuir Inteligência" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">-</button>
+                <span data-stat-total data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">8</span>
+                <button type="button" data-stat-inc="int" aria-label="Aumentar Inteligência" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">+</button>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Base: <span data-stat-base>8</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Origem: +0</span>
+              </footer>
+            </article>
+
+            <!-- SAB -->
+            <article data-stat="wis" class="p-gutter-lg rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sabedoria</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">SAB</span>
+                </div>
+                <span data-stat-mod data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface bg-surface-container-high px-gutter-sm py-0.5 rounded-sm border border-outline-variant tabular-nums">+0</span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <button type="button" data-stat-dec="wis" aria-label="Diminuir Sabedoria" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">-</button>
+                <span data-stat-total data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">10</span>
+                <button type="button" data-stat-inc="wis" aria-label="Aumentar Sabedoria" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">+</button>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Base: <span data-stat-base>10</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Origem: +0</span>
+              </footer>
+            </article>
+
+            <!-- CAR -->
+            <article data-stat="cha" class="p-gutter-lg rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Carisma</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CAR</span>
+                </div>
+                <span data-stat-mod data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary bg-primary-container px-gutter-sm py-0.5 rounded-sm border border-primary/40 tabular-nums">+2</span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <button type="button" data-stat-dec="cha" aria-label="Diminuir Carisma" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">-</button>
+                <span data-stat-total data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">14</span>
+                <button type="button" data-stat-inc="cha" aria-label="Aumentar Carisma" class="w-8 h-8 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/50 font-mono text-mono-md">+</button>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Base: <span data-stat-base>14</span></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Origem: +0</span>
+              </footer>
+            </article>
+          </section>
+
+        </div>
+
+        <!-- Rodapé de Navegação da Etapa -->
+        <footer class="max-w-3xl w-full mx-auto pt-gutter-lg border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Anterior: Classe</span>
+          </button>
+
+          <a href="../mesa-de-jogo/MesaDeJogo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Próximo: Perícias &amp; Magias</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </main>
+
+      <!-- Coluna Direita: Resumo Lateral (Preview ao Vivo) -->
+      <aside aria-label="Preview ao vivo da ficha" class="min-h-[1024px] lg:min-h-0 bg-surface-container-low border-t lg:border-t-0 lg:border-l border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Preview ao Vivo</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">Auto-atualizado</span>
+        </div>
+
+        <!-- Identidade -->
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kaelen Voss</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Humano • Paladino • Nível 1</p>
+        </div>
+
+        <!-- Métricas Derivadas -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">HP Inicial</span>
+            <span id="preview-hp" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-secondary-container tabular-nums">12</span>
+          </div>
+          <div class="p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CA Base</span>
+            <span id="preview-ac" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">16</span>
+          </div>
+          <div class="p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Iniciativa</span>
+            <span id="preview-init" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">+1</span>
+          </div>
+          <div class="p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Proficiência</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">+2</span>
+          </div>
+        </div>
+
+        <!-- Resumo dos Modificadores -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Modificadores Finais</span>
+          <div class="grid grid-cols-3 gap-gutter-xs pt-1">
+            <div class="p-gutter-xs rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center">
+              <span class="font-label text-label-sm text-on-surface-variant">FOR</span>
+              <span id="preview-str" class="font-mono text-mono-md text-primary tabular-nums">+3</span>
+            </div>
+            <div class="p-gutter-xs rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center">
+              <span class="font-label text-label-sm text-on-surface-variant">DES</span>
+              <span id="preview-dex" class="font-mono text-mono-md text-on-surface tabular-nums">+1</span>
+            </div>
+            <div class="p-gutter-xs rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center">
+              <span class="font-label text-label-sm text-on-surface-variant">CON</span>
+              <span id="preview-con" class="font-mono text-mono-md text-primary tabular-nums">+2</span>
+            </div>
+            <div class="p-gutter-xs rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center">
+              <span class="font-label text-label-sm text-on-surface-variant">INT</span>
+              <span id="preview-int" class="font-mono text-mono-md text-on-surface-variant tabular-nums">-1</span>
+            </div>
+            <div class="p-gutter-xs rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center">
+              <span class="font-label text-label-sm text-on-surface-variant">SAB</span>
+              <span id="preview-wis" class="font-mono text-mono-md text-on-surface tabular-nums">+0</span>
+            </div>
+            <div class="p-gutter-xs rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center">
+              <span class="font-label text-label-sm text-on-surface-variant">CAR</span>
+              <span id="preview-cha" class="font-mono text-mono-md text-primary tabular-nums">+2</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var stats = {
+        str: { base: 15, origin: 2 },
+        dex: { base: 12, origin: 0 },
+        con: { base: 13, origin: 1 },
+        int: { base: 8, origin: 0 },
+        wis: { base: 10, origin: 0 },
+        cha: { base: 14, origin: 0 }
+      };
+
+      function calcMod(total) {
+        return Math.floor((total - 10) / 2);
+      }
+      function fmtMod(mod) {
+        return mod >= 0 ? '+' + mod : String(mod);
+      }
+
+      function renderStats() {
+        Object.keys(stats).forEach(function (key) {
+          var card = document.querySelector('[data-stat="' + key + '"]');
+          if (!card) return;
+          var total = stats[key].base + stats[key].origin;
+          var mod = calcMod(total);
+          card.querySelector('[data-stat-base]').textContent = stats[key].base;
+          card.querySelector('[data-stat-total]').textContent = total;
+          card.querySelector('[data-stat-mod]').textContent = fmtMod(mod);
+          var prev = document.getElementById('preview-' + key);
+          if (prev) prev.textContent = fmtMod(mod);
+        });
+
+        var conMod = calcMod(stats.con.base + stats.con.origin);
+        var dexMod = calcMod(stats.dex.base + stats.dex.origin);
+        document.getElementById('preview-hp').textContent = Math.max(1, 10 + conMod);
+        document.getElementById('preview-ac').textContent = 16;
+        document.getElementById('preview-init').textContent = fmtMod(dexMod);
+      }
+
+      document.querySelectorAll('[data-stat-inc]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.getAttribute('data-stat-inc');
+          if (stats[k].base < 20) { stats[k].base += 1; renderStats(); }
+        });
+      });
+
+      document.querySelectorAll('[data-stat-dec]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.getAttribute('data-stat-dec');
+          if (stats[k].base > 3) { stats[k].base -= 1; renderStats(); }
+        });
+      });
+
+      function roll4d6kh3() {
+        var rolls = [];
+        for (var i = 0; i < 4; i++) rolls.push(Math.floor(Math.random() * 6) + 1);
+        rolls.sort(function (a, b) { return a - b; });
+        return rolls[1] + rolls[2] + rolls[3];
+      }
+
+      document.getElementById('btn-roll-4d6').addEventListener('click', function () {
+        var rolled = [];
+        Object.keys(stats).forEach(function (k) {
+          var val = roll4d6kh3();
+          stats[k].base = val;
+          rolled.push(val);
+        });
+        document.getElementById('points-or-roll-status').textContent = 'Rolado: ' + rolled.join(', ');
+        renderStats();
+      });
+
+      document.querySelectorAll('[data-creation-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-creation-mode');
+          document.querySelectorAll('[data-creation-mode]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          document.getElementById('mode-helper-text').textContent = mode === 'guided'
+            ? 'Modo Guiado ativo: valores seguem as regras oficiais de D&D 2024 com bônus de Origem (+2 / +1).'
+            : 'Modo Livre (Homebrew) ativo: todos os atributos, origens e limites estão destravados para edição manual.';
+        });
+      });
+
+      renderStats();
+    })();
+  </script>
+
+
+</body></html>

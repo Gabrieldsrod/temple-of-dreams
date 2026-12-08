@@ -1,0 +1,914 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple of Dreams — Mesa de Jogo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9973E',
+        'on-primary': '#0F0E0D',
+        'primary-container': '#281900',
+        'on-primary-container': '#FFDEAC',
+        'secondary': '#2E7D6B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#00382D',
+        'on-secondary-container': '#A4F2DB',
+        'surface': '#0F0E0D',
+        'surface-container-low': '#171513',
+        'surface-container': '#201D1A',
+        'surface-container-high': '#2A2622',
+        'on-surface': '#EAE3D5',
+        'on-surface-variant': '#9A9286',
+        'outline': '#685D4D',
+        'outline-variant': '#382F22',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'warning': '#D47A2A',
+        'on-warning': '#0F0E0D',
+        'warning-container': '#4E2600',
+        'on-warning-container': '#FFDCC4',
+        'mana': '#4B749F',
+        'on-mana': '#FFFFFF',
+        'mana-container': '#003257',
+        'on-mana-container': '#D0E4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'narrative': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'narrative-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'narrative-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Superior Compacta (48px) -->
+    <header class="sticky top-0 z-20 h-12 bg-surface-container-low border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <!-- Esquerda: Marca + Campanha + Sistema -->
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-7 h-7 rounded-sm bg-surface-container border border-primary/50 flex items-center justify-center text-primary" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V9l7-5 7 5v12"></path>
+              <path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-wide whitespace-nowrap">Temple of Dreams</span>
+        </div>
+
+        <span class="hidden sm:inline-block h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+
+        <span data-design-text-token="title-sm" class="hidden md:inline font-title text-title-sm text-on-surface truncate">As Catacumbas de Valdoria</span>
+
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container shrink-0">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">D&amp;D 2024</span>
+        </span>
+      </div>
+
+      <!-- Centro: Auto-save + Checkpoints / Linha do Tempo -->
+      <div class="hidden lg:flex items-center gap-gutter-sm shrink-0">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Salvo automaticamente" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sessão #4 • Salvo automaticamente</span>
+        <button type="button" title="Checkpoints e Linha do Tempo" aria-label="Checkpoints e Linha do Tempo" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/40 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">history</span>
+        </button>
+      </div>
+
+      <!-- Direita: Participantes (Multiplayer-ready) + Configurações -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-1.5">
+          <div class="w-7 h-7 rounded-full bg-primary-container border border-primary/60 flex items-center justify-center text-primary font-mono text-mono-sm" title="Kaelen Voss (Anfitrião)">KV</div>
+          <button type="button" class="hidden sm:inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/40 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Convidar / Mesa Solo</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Configurações e encerrar sessão" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Grade Principal de 3 Colunas (1440px+ Split View) -->
+    <div id="tabletop-grid" class="flex-1 grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)_290px]">
+
+      <!-- Coluna Esquerda: Ficha Rápida (~270px, recolhível) -->
+      <aside id="left-sidebar" aria-label="Ficha rápida do personagem" class="min-h-[1024px] lg:min-h-0 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Resumo do Personagem -->
+        <section class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kaelen Voss</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Humano • Paladino • Nível 4</p>
+            </div>
+            <button type="button" id="toggle-left-sidebar" aria-label="Recolher ficha rápida" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+            </button>
+          </div>
+
+          <!-- Barra de HP (24/32) -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Pontos de Vida</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">24 / 32</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+              <div class="h-full w-3/4 bg-secondary rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- CA (16), Iniciativa (+3), Deslocamento (9m) -->
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CA</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">16</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">INIC</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">+3</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DESL</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">9m</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grade dos 6 Atributos -->
+        <section class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-outline-variant">
+          <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Atributos</h3>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">FOR</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">+3</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">16</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DES</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">+1</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CON</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">+2</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">INT</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface-variant tabular-nums">+0</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">10</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">SAB</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">+1</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">13</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col items-center gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CAR</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">+3</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">16</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Abas Curtas: Perícias / Magias / Inventário -->
+        <section class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+            <div role="tablist" aria-label="Detalhes da ficha" class="grid grid-cols-3 gap-1 p-1 rounded-sm bg-surface-container border border-outline-variant">
+              <button role="tab" id="tab-pericias" aria-selected="true" aria-controls="panel-pericias" tabindex="0" data-tab-group="sheet" data-tab-target="panel-pericias" class="py-1.5 px-1.5 rounded-sm bg-surface-container-high text-primary text-center transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Perícias</span>
+              </button>
+              <button role="tab" id="tab-magias" aria-selected="false" aria-controls="panel-magias" tabindex="-1" data-tab-group="sheet" data-tab-target="panel-magias" class="py-1.5 px-1.5 rounded-sm text-on-surface-variant hover:text-on-surface text-center transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Magias</span>
+              </button>
+              <button role="tab" id="tab-inventario" aria-selected="false" aria-controls="panel-inventario" tabindex="-1" data-tab-group="sheet" data-tab-target="panel-inventario" class="py-1.5 px-1.5 rounded-sm text-on-surface-variant hover:text-on-surface text-center transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Inventário</span>
+              </button>
+            </div>
+
+            <!-- Painel: Perícias -->
+            <div role="tabpanel" id="panel-pericias" aria-labelledby="tab-pericias" tabindex="0" data-tab-panel="sheet" class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm bg-surface-container/60">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Atletismo (FOR)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+6</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Persuasão (CAR)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+6</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm bg-surface-container/60">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Intimidação (CAR)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+6</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Percepção (SAB)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">+4</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm bg-surface-container/60">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Religião (INT)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">+3</span>
+              </div>
+            </div>
+
+            <!-- Painel: Magias -->
+            <div role="tabpanel" id="panel-magias" aria-labelledby="tab-magias" tabindex="0" data-tab-panel="sheet" class="hidden flex-col gap-gutter-sm">
+              <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">1º Círculo</span>
+                  <div class="flex items-center gap-1" aria-label="2 de 3 espaços de 1º círculo disponíveis">
+                    <span class="w-2.5 h-2.5 rounded-full bg-mana"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-mana"></span>
+                    <span class="w-2.5 h-2.5 rounded-full border border-mana/60 bg-transparent"></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">2º Círculo</span>
+                  <div class="flex items-center gap-1" aria-label="2 de 2 espaços de 2º círculo disponíveis">
+                    <span class="w-2.5 h-2.5 rounded-full bg-mana"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-mana"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm bg-surface-container/60">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Destruição Divina</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-mana-container">1º</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Bênção</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-mana-container">1º</span>
+              </div>
+            </div>
+
+            <!-- Painel: Inventário -->
+            <div role="tabpanel" id="panel-inventario" aria-labelledby="tab-inventario" tabindex="0" data-tab-panel="sheet" class="hidden flex-col gap-1.5">
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm bg-surface-container/60">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Espada Longa de Latão</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">1d8+4</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Adaga de Prata</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">1d4+1</span>
+              </div>
+              <div class="flex items-center justify-between py-1 px-gutter-sm rounded-sm bg-surface-container/60">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Poção de Cura</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">x2</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Companheiros (Sidekicks) -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Companheiros (Sidekicks)</h3>
+          <div class="p-gutter-md rounded-sm bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Lyra, A Batedora</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">Envenenada • CA 14</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">18/22</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full w-4/5 bg-secondary rounded-full"></div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Controle</span>
+              <button type="button" id="toggle-sidekick-control" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-sm bg-surface-container-high border border-outline-variant text-primary hover:border-primary/50 transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">IA</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Área Central: Palco Split View (Mapa + Narrativa) -->
+      <main class="flex flex-col justify-between bg-surface min-w-0">
+
+        <!-- Cabeçalho de Modo do Palco -->
+        <div class="bg-surface-container-low border-b border-outline-variant px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Catacumbas • Nível 2</span>
+            <span class="text-on-surface-variant" aria-hidden="true">•</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Câmara do Lustre</span>
+          </div>
+
+          <!-- Alternador de Visualização -->
+          <div role="group" aria-label="Modo de visualização do palco" class="inline-flex items-center gap-1 p-0.5 rounded-sm bg-surface-container border border-outline-variant">
+            <button type="button" data-stage-mode="split" class="px-gutter-sm py-1 rounded-sm bg-surface-container-high text-primary font-label text-label-sm transition-colors duration-state-change">Split: Mapa + História</button>
+            <button type="button" data-stage-mode="map" class="px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Foco no Mapa</button>
+            <button type="button" data-stage-mode="story" class="px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Foco na História</button>
+          </div>
+        </div>
+
+        <!-- Painel de Mapa Interativo -->
+        <section id="map-panel" aria-label="Mapa tático interativo" class="border-b border-outline-variant bg-surface-container-low flex flex-col">
+          <!-- Seletor de Camada / Modo do Mapa -->
+          <div class="px-gutter-lg py-gutter-xs border-b border-outline-variant flex items-center justify-between gap-gutter-md bg-surface-container">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-map-layer="regiao" class="px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Exploração (Região)</button>
+              <span class="text-outline" aria-hidden="true">|</span>
+              <button type="button" data-map-layer="zonas" class="px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Zonas</button>
+              <span class="text-outline" aria-hidden="true">|</span>
+              <button type="button" data-map-layer="grid" class="px-gutter-sm py-1 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container font-label text-label-sm transition-colors duration-state-change">Grid 2D</button>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1 quadrado = 1,5m • Alcance: 9m</span>
+          </div>
+
+          <!-- Canvas do Battlemap Tático -->
+          <div class="relative bg-surface px-gutter-lg py-gutter-md flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-3xl rounded border border-outline-variant bg-surface-container-low overflow-hidden">
+              <!-- Grid SVG Tático (12x6 células) -->
+              <svg viewBox="0 0 720 360" class="w-full h-auto block" role="img" aria-label="Mapa tático em grid 2D da Câmara do Lustre com tokens do jogador, sidekick, goblins e alcance de 9 metros">
+                <!-- Fundo de pedra da masmorra -->
+                <rect x="0" y="0" width="720" height="360" fill="#171513"></rect>
+                <!-- Corredor / sala iluminada -->
+                <rect x="60" y="60" width="600" height="240" fill="#201D1A" stroke="#382F22" stroke-width="2"></rect>
+                <!-- Água escura no centro -->
+                <rect x="240" y="120" width="240" height="120" rx="6" fill="#0F0E0D" opacity="0.65"></rect>
+
+                <!-- Alcance de Movimento (9m) em Azul-ardósia / Latão -->
+                <rect x="120" y="120" width="180" height="180" fill="#4B749F" fill-opacity="0.16" stroke="#C9973E" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+
+                <!-- Linhas do Grid 60px -->
+                <g stroke="#382F22" stroke-width="1" opacity="0.75">
+                  <line x1="60" y1="0" x2="60" y2="360"></line>
+                  <line x1="120" y1="0" x2="120" y2="360"></line>
+                  <line x1="180" y1="0" x2="180" y2="360"></line>
+                  <line x1="240" y1="0" x2="240" y2="360"></line>
+                  <line x1="300" y1="0" x2="300" y2="360"></line>
+                  <line x1="360" y1="0" x2="360" y2="360"></line>
+                  <line x1="420" y1="0" x2="420" y2="360"></line>
+                  <line x1="480" y1="0" x2="480" y2="360"></line>
+                  <line x1="540" y1="0" x2="540" y2="360"></line>
+                  <line x1="600" y1="0" x2="600" y2="360"></line>
+                  <line x1="660" y1="0" x2="660" y2="360"></line>
+                  <line x1="0" y1="60" x2="720" y2="60"></line>
+                  <line x1="0" y1="120" x2="720" y2="120"></line>
+                  <line x1="0" y1="180" x2="720" y2="180"></line>
+                  <line x1="0" y1="240" x2="720" y2="240"></line>
+                  <line x1="0" y1="300" x2="720" y2="300"></line>
+                </g>
+
+                <!-- Pilares de Basalto -->
+                <rect x="248" y="68" width="44" height="44" rx="4" fill="#2A2622" stroke="#685D4D" stroke-width="1.5"></rect>
+                <rect x="428" y="248" width="44" height="44" rx="4" fill="#2A2622" stroke="#685D4D" stroke-width="1.5"></rect>
+
+                <!-- Névoa de Guerra nas bordas (Fog of War) -->
+                <g class="fog-of-war" fill="#0F0E0D" opacity="0.88">
+                  <rect x="0" y="0" width="720" height="60"></rect>
+                  <rect x="0" y="300" width="720" height="60"></rect>
+                  <rect x="0" y="60" width="60" height="240"></rect>
+                  <rect x="600" y="60" width="120" height="240"></rect>
+                </g>
+
+                <!-- Pin de Tag de Cena: Lustre Pendurado -->
+                <g transform="translate(360, 180)">
+                  <circle cx="0" cy="0" r="14" fill="#281900" stroke="#C9973E" stroke-width="1.5"></circle>
+                  <text x="0" y="4" text-anchor="middle" fill="#FFDEAC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">L</text>
+                </g>
+
+                <!-- Token Jogador: Kaelen Voss (KV) -->
+                <g transform="translate(210, 210)">
+                  <circle cx="0" cy="0" r="20" fill="#281900" stroke="#C9973E" stroke-width="2.5"></circle>
+                  <text x="0" y="5" text-anchor="middle" fill="#FFDEAC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">KV</text>
+                </g>
+
+                <!-- Token Sidekick: Lyra (LY) -->
+                <g transform="translate(150, 150)">
+                  <circle cx="0" cy="0" r="18" fill="#00382D" stroke="#2E7D6B" stroke-width="2"></circle>
+                  <text x="0" y="5" text-anchor="middle" fill="#A4F2DB" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">LY</text>
+                </g>
+
+                <!-- Token Goblin 1 (Xamã) -->
+                <g transform="translate(390, 150)">
+                  <circle cx="0" cy="0" r="18" fill="#410005" stroke="#B83B3B" stroke-width="2"></circle>
+                  <text x="0" y="5" text-anchor="middle" fill="#FFDAD7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">G1</text>
+                </g>
+
+                <!-- Token Goblin 2 (Arqueiro) -->
+                <g transform="translate(510, 210)">
+                  <circle cx="0" cy="0" r="18" fill="#410005" stroke="#B83B3B" stroke-width="2"></circle>
+                  <text x="0" y="5" text-anchor="middle" fill="#FFDAD7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">G2</text>
+                </g>
+              </svg>
+
+              <!-- Pin Flutuante de Tag no Mapa -->
+              <div class="absolute top-2.5 left-3 inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-primary-container border border-primary/50 text-on-primary-container">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lightbulb</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Pin: Lustre Pendurado</span>
+              </div>
+
+              <!-- Barra Flutuante Compacta de Ferramentas do Mapa -->
+              <div class="mt-2 sm:mt-0 sm:absolute sm:bottom-3 sm:left-1/2 sm:-translate-x-1/2 inline-flex items-center gap-1 p-1 rounded-sm bg-surface-container border border-outline-variant">
+                <button type="button" title="Selecionar / Mover Token" aria-label="Selecionar ou mover token" class="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-surface-container-high text-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">near_me</span>
+                  <span class="hidden md:inline">Mover</span>
+                </button>
+                <button type="button" title="Régua de distância (1 quadrado = 1,5m)" aria-label="Régua de distância" class="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">straighten</span>
+                  <span class="hidden md:inline">Régua</span>
+                </button>
+                <button type="button" title="Área de Magia" aria-label="Área de magia" class="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">radar</span>
+                  <span class="hidden md:inline">Área</span>
+                </button>
+                <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+                <button type="button" title="Zoom +" aria-label="Aumentar zoom" class="p-1 rounded-sm text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">zoom_in</span>
+                </button>
+                <button type="button" id="toggle-fog" title="Alternar Névoa de Guerra" aria-label="Alternar Névoa de Guerra" class="inline-flex items-center gap-1 px-2 py-1 rounded-sm text-on-secondary-container bg-secondary-container border border-secondary/40 font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility_off</span>
+                  <span class="hidden md:inline">Névoa</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Painel de Diário Narrativo -->
+        <div id="narrative-panel" class="flex-1 flex flex-col justify-between">
+          <div id="narrative-feed" class="flex-1 px-gutter-xl py-gutter-xl max-w-prose w-full mx-auto flex flex-col gap-gutter-lg">
+
+            <!-- 1. Narração do Mestre -->
+            <article class="flex flex-col gap-gutter-sm border-l-2 border-primary pl-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Mestre</span>
+                <span class="text-on-surface-variant" aria-hidden="true">•</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">20:14</span>
+              </div>
+              <p data-design-text-token="narrative-lg" class="font-narrative text-narrative-lg text-on-surface text-pretty">
+                A água negra bate nos tornozelos, refletindo as tochas nas colunas de basalto. Sob o lustre pendurado por uma corrente oxidada, o Xamã Goblin entoa um cântico gutural.
+              </p>
+            </article>
+
+            <!-- 2. Ação / Interpretação do Jogador -->
+            <div class="flex justify-end">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="max-w-lg p-gutter-md rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+                <header class="flex items-center justify-between gap-gutter-md">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Kaelen Voss</h3>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Turno 1</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  Avanço pela borda dos degraus e arremesso minha adaga de prata contra a corrente enferrujada do lustre.
+                </p>
+              </article>
+            </div>
+
+            <!-- 3. Log Determinístico do Sistema -->
+            <div class="p-gutter-md rounded-sm bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container uppercase tracking-wider">Motor D&amp;D 2024 • Resolução Determinística</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">ACERTO</span>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">
+                Adaga de Prata: 1d20(16) + 4 = <span class="text-primary">20</span> vs CA 12 • Dano: 4 perfurante
+              </p>
+            </div>
+
+            <!-- Card Interativo de Rolagem Pendente -->
+            <article id="pending-roll-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-md bg-surface-container border border-primary flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">casino</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Teste de Atletismo — CD 13 • Vantagem por terreno</h3>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm bg-secondary-container text-on-secondary-container px-gutter-sm py-0.5 rounded-sm w-fit border border-secondary/40">
+                    Vantagem ativa • Degraus elevados
+                  </p>
+                </div>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary bg-primary-container px-gutter-md py-gutter-xs rounded-sm border border-primary/40 tabular-nums">
+                  2d20kh1 + 5
+                </span>
+              </header>
+
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <span id="roll-feedback" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  Aguardando rolagem determinística
+                </span>
+                <button id="btn-roll-dice" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">casino</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Rolar Dados</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Barra Inferior de Input do Jogador -->
+          <section aria-label="Entrada de ação do jogador" class="sticky bottom-0 z-10 bg-surface-container-low border-t border-outline-variant px-gutter-xl py-gutter-md">
+            <div class="max-w-prose mx-auto flex flex-col gap-gutter-sm">
+              <!-- Chips Rápidos -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" data-quick-action="Ataco o Xamã Goblin com minha Espada Longa de Latão." class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">swords</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Atacar</span>
+                </button>
+                <button type="button" data-quick-action="Conjuro Passo Nebuloso para cruzar o fosso alagado." class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-secondary/60 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">auto_fix_high</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Magia</span>
+                </button>
+                <button type="button" data-quick-action="Uso a corrente do lustre pendurado como pêndulo sobre os goblins." class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">lightbulb</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Usar Cenário</span>
+                </button>
+                <button type="button" data-quick-action="Recuo para trás do pilar de basalto e recupero o fôlego (Descanso Curto)." class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">bedtime</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Descanso</span>
+                </button>
+              </div>
+
+              <!-- Campo de Texto + Botão Enviar -->
+              <form id="action-form" class="flex items-end gap-gutter-sm">
+                <label for="player-action-input" class="sr-only">Descreva sua ação ou interpretação</label>
+                <textarea id="player-action-input" rows="2" placeholder="Descreva sua ação, fala ou tentativa tática..." class="flex-1 resize-none rounded-sm bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0"></textarea>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Enviar</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+                </button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Coluna Direita: Contexto, Combate & Lorebook (~290px, recolhível) -->
+      <aside id="right-sidebar" aria-label="Contexto tático e combate" class="min-h-[1024px] lg:min-h-0 bg-surface-container-low border-t lg:border-t-0 lg:border-l border-outline-variant flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Abas no Topo -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col flex-1">
+          <div role="tablist" aria-label="Painéis de contexto" class="grid grid-cols-3 border-b border-outline-variant">
+            <button role="tab" id="tab-combate" aria-selected="true" aria-controls="panel-combate" tabindex="0" data-tab-group="context" data-tab-target="panel-combate" class="py-gutter-md px-gutter-sm border-b-2 border-primary text-primary text-center transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Combate</span>
+            </button>
+            <button role="tab" id="tab-lorebook" aria-selected="false" aria-controls="panel-lorebook" tabindex="-1" data-tab-group="context" data-tab-target="panel-lorebook" class="py-gutter-md px-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface text-center transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Lorebook</span>
+            </button>
+            <button role="tab" id="tab-sessoes" aria-selected="false" aria-controls="panel-sessoes" tabindex="-1" data-tab-group="context" data-tab-target="panel-sessoes" class="py-gutter-md px-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface text-center transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Sessões</span>
+            </button>
+          </div>
+
+          <!-- Aba Combate (Ativa) -->
+          <div role="tabpanel" id="panel-combate" aria-labelledby="tab-combate" tabindex="0" data-tab-panel="context" class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+            <!-- Rodada 2 + Economia de Turno -->
+            <section class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Economia do Turno</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-primary-container px-gutter-sm py-0.5 rounded-sm border border-primary/40 tabular-nums">Rodada 2</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <span class="px-gutter-sm py-1 rounded-sm bg-secondary-container border border-secondary/50 text-on-secondary-container font-label text-label-sm text-center">Ação</span>
+                <span class="px-gutter-sm py-1 rounded-sm bg-secondary-container border border-secondary/50 text-on-secondary-container font-label text-label-sm text-center">Ação Bônus</span>
+                <span class="px-gutter-sm py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm text-center">Reação (Gasta)</span>
+                <span class="px-gutter-sm py-1 rounded-sm bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-sm text-center">Movimento 9m</span>
+              </div>
+            </section>
+
+            <!-- Ordem de Iniciativa -->
+            <section class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Ordem de Iniciativa</h3>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <!-- Item Ativo (Kaelen) -->
+                <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="p-gutter-sm rounded bg-surface-container border border-outline-variant border-l-2 border-l-primary flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs min-w-0">
+                      <span class="material-symbols-outlined text-[15px] text-primary shrink-0" aria-hidden="true">shield</span>
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Kaelen Voss</span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums shrink-0">IN 18</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex-1 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                      <div class="h-full w-3/4 bg-secondary rounded-full"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">24/32</span>
+                  </div>
+                </div>
+
+                <!-- Xamã Goblin -->
+                <div class="p-gutter-sm rounded bg-surface-container/60 border border-outline-variant flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs min-w-0">
+                      <span class="material-symbols-outlined text-[15px] text-on-error-container shrink-0" aria-hidden="true">skull</span>
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Xamã Goblin</span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">IN 15</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex-1 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                      <div class="h-full w-2/3 bg-error rounded-full"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12/18</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 pt-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container">Caído</span>
+                  </div>
+                </div>
+
+                <!-- Lyra -->
+                <div class="p-gutter-sm rounded bg-surface-container/60 border border-outline-variant flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs min-w-0">
+                      <span class="material-symbols-outlined text-[15px] text-secondary shrink-0" aria-hidden="true">explore</span>
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Lyra (Sidekick)</span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">IN 14</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex-1 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                      <div class="h-full w-4/5 bg-secondary rounded-full"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">18/22</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 pt-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-1.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container">Envenenado</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Tags da Cena -->
+            <section class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Tags da Cena</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-scene-tag class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-primary-container border border-primary/50 text-on-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lightbulb</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Lustre Pendurado</span>
+                </button>
+                <button type="button" data-scene-tag class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-primary/40 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[13px] text-on-surface-variant" aria-hidden="true">water_drop</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Chão Molhado</span>
+                </button>
+                <button type="button" data-scene-tag class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-primary/40 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[13px] text-on-surface-variant" aria-hidden="true">visibility_off</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Penumbra</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Relógios de Ameaça (Clocks) -->
+            <section class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <h3 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Relógios de Ameaça</h3>
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Clock 1: Reforços Goblins 2/4 -->
+                <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+                  <svg width="40" height="40" viewBox="0 0 44 44" class="shrink-0" role="img" aria-label="Relógio Reforços Goblins em 2 de 4 segmentos">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" class="text-surface-container-high"></circle>
+                    <path d="M22 4 A18 18 0 0 1 40 22 L22 22 Z" class="fill-warning"></path>
+                    <path d="M40 22 A18 18 0 0 1 22 40 L22 22 Z" class="fill-primary"></path>
+                    <line x1="22" y1="2" x2="22" y2="42" stroke="currentColor" stroke-width="2" class="text-surface-container"></line>
+                    <line x1="2" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="2" class="text-surface-container"></line>
+                  </svg>
+                  <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Reforços Goblins</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">2/4</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Passos no corredor leste</p>
+                  </div>
+                </div>
+
+                <!-- Clock 2: Ritual Sombrio 3/6 -->
+                <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+                  <svg width="40" height="40" viewBox="0 0 44 44" class="shrink-0" role="img" aria-label="Relógio Ritual Sombrio em 3 de 6 segmentos">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" class="text-surface-container-high"></circle>
+                    <path d="M22 4 A18 18 0 0 1 22 40 L22 22 Z" class="fill-warning"></path>
+                    <line x1="22" y1="2" x2="22" y2="42" stroke="currentColor" stroke-width="2" class="text-surface-container"></line>
+                    <line x1="6" y1="13" x2="38" y2="31" stroke="currentColor" stroke-width="2" class="text-surface-container"></line>
+                    <line x1="38" y1="13" x2="6" y2="31" stroke="currentColor" stroke-width="2" class="text-surface-container"></line>
+                  </svg>
+                  <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-gutter-xs">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface truncate">Ritual Sombrio</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">3/6</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Cântico do Xamã no altar</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Aba Lorebook -->
+          <div role="tabpanel" id="panel-lorebook" aria-labelledby="tab-lorebook" tabindex="0" data-tab-panel="context" class="hidden p-gutter-lg flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Catacumbas de Valdoria</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Complexo funerário escavado sob a cidadela antiga. As comportas rompem quando o Ritual Sombrio atinge 6/6.
+            </p>
+          </div>
+
+          <!-- Aba Sessões -->
+          <div role="tabpanel" id="panel-sessoes" aria-labelledby="tab-sessoes" tabindex="0" data-tab-panel="context" class="hidden p-gutter-lg flex-col gap-gutter-sm">
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-primary/40 flex items-center justify-between">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Sessão #4 (Atual)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Ativa</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-surface-container border border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sessão #3 • Portal Selado</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Salva</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Alternância de abas (Ficha & Contexto)
+      document.querySelectorAll('[role="tab"]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var group = tab.getAttribute('data-tab-group');
+          var targetId = tab.getAttribute('data-tab-target');
+          document.querySelectorAll('[data-tab-group="' + group + '"]').forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            if (group === 'context') {
+              t.classList.toggle('border-primary', active);
+              t.classList.toggle('text-primary', active);
+              t.classList.toggle('border-transparent', !active);
+              t.classList.toggle('text-on-surface-variant', !active);
+            } else {
+              t.classList.toggle('bg-surface-container-high', active);
+              t.classList.toggle('text-primary', active);
+              t.classList.toggle('text-on-surface-variant', !active);
+            }
+          });
+          document.querySelectorAll('[data-tab-panel="' + group + '"]').forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.classList.remove('hidden');
+              panel.classList.add('flex');
+            } else {
+              panel.classList.add('hidden');
+              panel.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      // Tags de Cena clicáveis
+      document.querySelectorAll('[data-scene-tag]').forEach(function (tag) {
+        tag.addEventListener('click', function () {
+          tag.classList.toggle('bg-primary-container');
+          tag.classList.toggle('border-primary/50');
+          tag.classList.toggle('text-on-primary-container');
+          tag.classList.toggle('bg-surface-container');
+          tag.classList.toggle('border-outline-variant');
+          tag.classList.toggle('text-on-surface');
+        });
+      });
+
+      // Atalhos rápidos no input
+      var input = document.getElementById('player-action-input');
+      document.querySelectorAll('[data-quick-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value = btn.getAttribute('data-quick-action');
+          input.focus();
+        });
+      });
+
+      // Simulação de Rolagem Determinística
+      var rollBtn = document.getElementById('btn-roll-dice');
+      var rollFeedback = document.getElementById('roll-feedback');
+      if (rollBtn && rollFeedback) {
+        rollBtn.addEventListener('click', function () {
+          var d1 = Math.floor(Math.random() * 20) + 1;
+          var d2 = Math.floor(Math.random() * 20) + 1;
+          var best = Math.max(d1, d2);
+          var total = best + 5;
+          var success = total >= 13;
+          rollFeedback.textContent = '2d20kh1([' + d1 + ', ' + d2 + ']) + 5 = ' + total + (success ? ' • SUCESSO' : ' • FALHA');
+          rollFeedback.classList.remove('text-on-surface-variant', 'text-on-secondary-container', 'text-on-error-container');
+          rollFeedback.classList.add(success ? 'text-on-secondary-container' : 'text-on-error-container');
+        });
+      }
+
+      // Alternador de Modo do Palco (Split / Mapa / História)
+      var mapPanel = document.getElementById('map-panel');
+      var narrativePanel = document.getElementById('narrative-panel');
+      document.querySelectorAll('[data-stage-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-stage-mode');
+          document.querySelectorAll('[data-stage-mode]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-surface-container-high', active);
+            b.classList.toggle('text-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          if (mode === 'split') {
+            mapPanel.classList.remove('hidden');
+            narrativePanel.classList.remove('hidden');
+          } else if (mode === 'map') {
+            mapPanel.classList.remove('hidden');
+            narrativePanel.classList.add('hidden');
+          } else {
+            mapPanel.classList.add('hidden');
+            narrativePanel.classList.remove('hidden');
+          }
+        });
+      });
+
+      // Toggle Névoa de Guerra
+      var fogBtn = document.getElementById('toggle-fog');
+      var fogGroup = document.querySelector('.fog-of-war');
+      if (fogBtn && fogGroup) {
+        fogBtn.addEventListener('click', function () {
+          fogGroup.classList.toggle('hidden');
+          fogBtn.classList.toggle('bg-secondary-container');
+          fogBtn.classList.toggle('text-on-secondary-container');
+        });
+      }
+
+      // Toggle Controle Sidekick (IA / Manual)
+      var sidekickBtn = document.getElementById('toggle-sidekick-control');
+      if (sidekickBtn) {
+        sidekickBtn.addEventListener('click', function () {
+          var span = sidekickBtn.querySelector('span');
+          span.textContent = span.textContent.trim() === 'IA' ? 'Manual' : 'IA';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

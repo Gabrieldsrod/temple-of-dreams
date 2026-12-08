@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple of Dreams — Hub de Campanhas e Blueprints</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9973E',
+        'on-primary': '#0F0E0D',
+        'primary-container': '#281900',
+        'on-primary-container': '#FFDEAC',
+        'secondary': '#2E7D6B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#00382D',
+        'on-secondary-container': '#A4F2DB',
+        'surface': '#0F0E0D',
+        'surface-container-low': '#171513',
+        'surface-container': '#201D1A',
+        'surface-container-high': '#2A2622',
+        'on-surface': '#EAE3D5',
+        'on-surface-variant': '#9A9286',
+        'outline': '#685D4D',
+        'outline-variant': '#382F22',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'warning': '#D47A2A',
+        'on-warning': '#0F0E0D',
+        'warning-container': '#4E2600',
+        'on-warning-container': '#FFDCC4',
+        'mana': '#4B749F',
+        'on-mana': '#FFFFFF',
+        'mana-container': '#003257',
+        'on-mana-container': '#D0E4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'narrative': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'narrative-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'narrative-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra Superior -->
+    <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant px-gutter-xl py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-lg">
+        <!-- Marca -->
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-8 h-8 rounded-sm bg-surface-container border border-primary/50 flex items-center justify-center text-primary" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V9l7-5 7 5v12"></path>
+              <path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-wide whitespace-nowrap">Temple of Dreams</span>
+        </a>
+
+        <!-- Navegação Limpa -->
+        <nav aria-label="Navegação do Hub" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#continuar" data-design-text-token="label-md" class="font-label text-label-md text-primary border-b-2 border-primary py-gutter-sm">Minhas Campanhas</a>
+          <a href="#blueprints" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-gutter-sm transition-colors duration-state-change">Aventuras Prontas</a>
+          <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-gutter-sm transition-colors duration-state-change">Personagens</a>
+          <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-gutter-sm transition-colors duration-state-change">Sistemas</a>
+        </nav>
+
+        <!-- Ação Primária + Avatar -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Nova Campanha</span>
+          </button>
+          <div class="w-8 h-8 rounded-full bg-primary-container border border-primary/60 flex items-center justify-center text-primary font-mono text-mono-sm" title="Kaelen Voss">KV</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-12">
+
+      <!-- 2. Destaque: Continuar Jornada (Card Hero) -->
+      <section id="continuar" aria-label="Continuar jornada ativa" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Continuar Jornada</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Última atualização: hoje, 20:15</span>
+        </div>
+
+        <article class="rounded-md bg-surface-container-low border border-primary/50 p-gutter-xl grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-gutter-xl items-center">
+          <!-- Informações & Resumo Editorial -->
+          <div class="flex flex-col gap-gutter-lg min-w-0">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">D&amp;D 2024</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-sm bg-secondary-container border border-secondary/40 text-on-secondary-container font-mono text-mono-sm">
+                Sessão #4 • Solo
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                Kaelen Voss • Nível 4
+              </span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              As Catacumbas de Valdoria
+            </h1>
+
+            <!-- Bloco Editorial "Anteriormente em..." -->
+            <div class="border-l-2 border-primary pl-gutter-lg flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Anteriormente em Valdoria...</span>
+              <p data-design-text-token="narrative-md" class="font-narrative text-narrative-md text-on-surface text-pretty">
+                Após atravessar o saguão inundado ao lado de Lyra, você partiu a corrente do lustre de ferro com uma adaga de prata sobre o Xamã Goblin. Enquanto o ritual sombrio avança no altar, passos de reforços ecoam pelo corredor leste.
+              </p>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../mesa-de-jogo/MesaDeJogo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Retomar Sessão</span>
+              </a>
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">history</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Checkpoints</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini Preview do Mapa Atual -->
+          <div class="rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="px-gutter-md py-gutter-xs bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Câmara do Lustre • Grid 2D</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Rodada 2</span>
+            </div>
+            <svg viewBox="0 0 360 190" class="w-full h-auto block bg-surface" role="img" aria-label="Miniatura do mapa tático atual da Câmara do Lustre">
+              <rect x="0" y="0" width="360" height="190" fill="#171513"></rect>
+              <rect x="30" y="25" width="300" height="140" fill="#201D1A" stroke="#382F22" stroke-width="1.5"></rect>
+              <rect x="60" y="65" width="90" height="90" fill="#4B749F" fill-opacity="0.18" stroke="#C9973E" stroke-width="1" stroke-dasharray="3 2"></rect>
+              <g stroke="#382F22" stroke-width="1" opacity="0.7">
+                <line x1="60" y1="0" x2="60" y2="190"></line>
+                <line x1="120" y1="0" x2="120" y2="190"></line>
+                <line x1="180" y1="0" x2="180" y2="190"></line>
+                <line x1="240" y1="0" x2="240" y2="190"></line>
+                <line x1="300" y1="0" x2="300" y2="190"></line>
+                <line x1="0" y1="45" x2="360" y2="45"></line>
+                <line x1="0" y1="95" x2="360" y2="95"></line>
+                <line x1="0" y1="145" x2="360" y2="145"></line>
+              </g>
+              <circle cx="105" cy="110" r="11" fill="#281900" stroke="#C9973E" stroke-width="2"></circle>
+              <text x="105" y="114" text-anchor="middle" fill="#FFDEAC" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">KV</text>
+              <circle cx="75" cy="75" r="10" fill="#00382D" stroke="#2E7D6B" stroke-width="1.5"></circle>
+              <text x="75" y="79" text-anchor="middle" fill="#A4F2DB" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">LY</text>
+              <circle cx="205" cy="80" r="10" fill="#410005" stroke="#B83B3B" stroke-width="1.5"></circle>
+              <text x="205" y="84" text-anchor="middle" fill="#FFDAD7" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">G1</text>
+              <circle cx="265" cy="120" r="10" fill="#410005" stroke="#B83B3B" stroke-width="1.5"></circle>
+              <text x="265" y="124" text-anchor="middle" fill="#FFDAD7" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">G2</text>
+            </svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Seção: Aventuras Prontas (Blueprints) -->
+      <section id="blueprints" aria-label="Biblioteca de Aventuras Prontas" class="flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Biblioteca de Blueprints</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Aventuras Prontas</h2>
+          </div>
+
+          <!-- Filtros por Sistema e Tom -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Filtro de Sistema -->
+            <div role="group" aria-label="Filtrar por sistema" class="inline-flex items-center gap-1 p-1 rounded-sm bg-surface-container border border-outline-variant">
+              <button type="button" data-filter-system="all" class="px-gutter-sm py-1 rounded-sm bg-surface-container-high text-primary font-label text-label-sm transition-colors duration-state-change">Todos</button>
+              <button type="button" data-filter-system="dnd2024" class="px-gutter-sm py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">D&amp;D 2024</button>
+              <button type="button" disabled class="px-gutter-sm py-1 rounded-sm text-on-surface-variant cursor-not-allowed font-label text-label-sm">Em breve: Call of Cthulhu / Ordem Paranormal</button>
+            </div>
+
+            <!-- Filtro de Tom / Dificuldade -->
+            <label for="tone-filter" class="sr-only">Filtrar por tom ou dificuldade</label>
+            <select id="tone-filter" class="rounded-sm bg-surface-container border border-outline-variant text-on-surface px-gutter-md py-1.5 font-label text-label-sm focus:border-primary focus:ring-0">
+              <option value="all">Todos os tons</option>
+              <option value="sombrio">Sombrio • Alta Letalidade</option>
+              <option value="investigacao">Investigação • Intriga</option>
+              <option value="exploracao">Exploração • Masmorra</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grade de Blueprints -->
+        <div id="blueprints-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Blueprint 1 -->
+          <article data-blueprint data-system="dnd2024" data-tone="exploracao" class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container font-mono text-mono-sm">D&amp;D 2024</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 mapas • Nível 1–3</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">O Sino da Cripta Submersa</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Um campanário afundado no pântano de Bruma Cinzenta volta a badalar à meia-noite, atraindo peregrinos hipnotizados.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Exploração</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Quebra-cabeças</span>
+              </div>
+            </div>
+            <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../mesa-de-jogo/MesaDeJogo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jogar</span>
+              </a>
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">fork_right</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Adaptar (Fork)</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Blueprint 2 -->
+          <article data-blueprint data-system="dnd2024" data-tone="sombrio" class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container font-mono text-mono-sm">D&amp;D 2024</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 mapas • Nível 3–5</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cinzas do Conselho de Ferro</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Infiltre-se na fortaleza de basalto onde três generais mortos-vivos disputam a coroa de latão de um império extinto.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container border border-warning/40 font-label text-label-sm text-on-warning-container">Sombrio</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Combate Tático</span>
+              </div>
+            </div>
+            <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../mesa-de-jogo/MesaDeJogo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jogar</span>
+              </a>
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">fork_right</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Adaptar (Fork)</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Blueprint 3 -->
+          <article data-blueprint data-system="dnd2024" data-tone="investigacao" class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container font-mono text-mono-sm">D&amp;D 2024</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2 mapas • Nível 2–4</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">O Pacto do Cartógrafo</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Um assassinato em câmara fechada na Guilda dos Navegadores revela mapas de uma ilha que não deveria existir.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-secondary-container border border-secondary/40 font-label text-label-sm text-on-secondary-container">Investigação</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Intriga Social</span>
+              </div>
+            </div>
+            <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../mesa-de-jogo/MesaDeJogo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jogar</span>
+              </a>
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">fork_right</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Adaptar (Fork)</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Blueprint 4 -->
+          <article data-blueprint data-system="dnd2024" data-tone="sombrio" class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container font-mono text-mono-sm">D&amp;D 2024</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5 mapas • Nível 5–7</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Trono da Maré Vermelha</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Sobreviva ao cerco de um farol isolado enquanto criaturas abissais sobem pelas escadas em espiral a cada turno.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container border border-warning/40 font-label text-label-sm text-on-warning-container">Alta Letalidade</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Relógios</span>
+              </div>
+            </div>
+            <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../mesa-de-jogo/MesaDeJogo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jogar</span>
+              </a>
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">fork_right</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Adaptar (Fork)</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Blueprint 5 -->
+          <article data-blueprint data-system="dnd2024" data-tone="exploracao" class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container font-mono text-mono-sm">D&amp;D 2024</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 mapas • Nível 1–2</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Os Arquivos de Obsidiana</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Recupere um grimório selado nas galerias subterrâneas de um mosteiro abandonado antes que os saqueadores o vendam.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Iniciantes</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant">Masmorra</span>
+              </div>
+            </div>
+            <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../mesa-de-jogo/MesaDeJogo.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Jogar</span>
+              </a>
+              <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">fork_right</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Adaptar (Fork)</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card Tracejado Final: Criar Aventura do Zero -->
+          <button type="button" class="p-gutter-xl rounded bg-surface-container-low/50 border-2 border-dashed border-outline-variant hover:border-primary/60 hover:bg-surface-container transition-colors duration-state-change flex flex-col items-center justify-center text-center gap-gutter-md h-full">
+            <div class="w-12 h-12 rounded-full bg-surface-container border border-primary/40 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Criar Aventura do Zero</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-xs">
+                Defina facções, vilões, mapas e relógios manualmente ou com o assistente guiado de criação.
+              </span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+              Abrir Assistente Guiado
+            </span>
+          </button>
+
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var systemFilter = 'all';
+      var toneFilter = 'all';
+      var toneSelect = document.getElementById('tone-filter');
+
+      function applyFilters() {
+        document.querySelectorAll('[data-blueprint]').forEach(function (card) {
+          var sys = card.getAttribute('data-system');
+          var tone = card.getAttribute('data-tone');
+          var matchSys = systemFilter === 'all' || sys === systemFilter;
+          var matchTone = toneFilter === 'all' || tone === toneFilter;
+          card.classList.toggle('hidden', !(matchSys && matchTone));
+        });
+      }
+
+      document.querySelectorAll('[data-filter-system]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          systemFilter = btn.getAttribute('data-filter-system');
+          document.querySelectorAll('[data-filter-system]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-surface-container-high', active);
+            b.classList.toggle('text-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      if (toneSelect) {
+        toneSelect.addEventListener('change', function () {
+          toneFilter = toneSelect.value;
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple of Dreams — Folha de Tokens &amp; Style Guide</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9973E',
+        'on-primary': '#0F0E0D',
+        'primary-container': '#281900',
+        'on-primary-container': '#FFDEAC',
+        'secondary': '#2E7D6B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#00382D',
+        'on-secondary-container': '#A4F2DB',
+        'surface': '#0F0E0D',
+        'surface-container-low': '#171513',
+        'surface-container': '#201D1A',
+        'surface-container-high': '#2A2622',
+        'on-surface': '#EAE3D5',
+        'on-surface-variant': '#9A9286',
+        'outline': '#685D4D',
+        'outline-variant': '#382F22',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'warning': '#D47A2A',
+        'on-warning': '#0F0E0D',
+        'warning-container': '#4E2600',
+        'on-warning-container': '#FFDCC4',
+        'mana': '#4B749F',
+        'on-mana': '#FFFFFF',
+        'mana-container': '#003257',
+        'on-mana-container': '#D0E4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'narrative': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'narrative-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'narrative-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabeçalho -->
+    <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant px-gutter-xl py-gutter-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../home/Home.html" class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-sm bg-surface-container border border-primary/50 flex items-center justify-center text-primary" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V9l7-5 7 5v12"></path>
+                <path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Temple of Dreams</span>
+          </a>
+          <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Folha de Tokens &amp; Style Guide</span>
+        </div>
+
+        <span class="px-gutter-sm py-1 rounded-sm bg-primary-container border border-primary/40 font-mono text-mono-sm text-on-primary-container">
+          Tailwind CSS + shadcn/ui
+        </span>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-12 flex flex-col gap-16">
+
+      <!-- 1. Paleta de Cores -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">01 • Fundações Cromáticas</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Paleta de Cores (Dark Mode Quente)</h1>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-20 bg-surface border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Obsidiana Quente</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#0F0E0D</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fundo principal (--surface)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-20 bg-surface-container-low border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Pedra Escura I</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#171513</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Colunas e painéis (--surface-container-low)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-20 bg-surface-container border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Pedra Escura II</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#201D1A</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cards e inputs (--surface-container)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-20 bg-primary border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Latão Fosco</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#C9973E</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Primária, foco, Nat 20 (--primary)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-20 bg-secondary border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Verdigris</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#2E7D6B</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Secundária, vantagem (--secondary)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-16 bg-on-surface border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Marfim Suave</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#EAE3D5</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Texto principal (--on-surface)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-16 bg-on-surface-variant border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Cinza-Pedra</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#9A9286</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Texto secundário (--on-surface-variant)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-16 bg-error border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Carmesim Fechado</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#B83B3B</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dano, HP crítico (--error)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-16 bg-warning border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Âmbar Queimado</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#D47A2A</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Condições e Clocks (--warning)</span>
+            </div>
+          </div>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+            <div class="h-16 bg-mana border-b border-outline-variant"></div>
+            <div class="p-gutter-md flex flex-col gap-1">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Azul-Ardósia</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">#4B749F</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Espaços de magia (--mana)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Escala Tipográfica -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">02 • Tipografia</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Escala Tipográfica</h2>
+        </div>
+
+        <div class="rounded bg-surface-container-low border border-outline-variant divide-y divide-outline-variant">
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-[220px_1fr] gap-gutter-md items-baseline">
+            <span class="font-mono text-mono-sm text-on-surface-variant">headline-lg • Cinzel 24px</span>
+            <p class="font-headline text-headline-lg text-on-surface">As Catacumbas de Valdoria</p>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-[220px_1fr] gap-gutter-md items-baseline">
+            <span class="font-mono text-mono-sm text-on-surface-variant">narrative-lg • Newsreader 17px</span>
+            <p class="font-narrative text-narrative-lg text-on-surface">A água negra bate na altura dos tornozelos, refletindo o brilho trêmulo das tochas nas colunas de basalto.</p>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-[220px_1fr] gap-gutter-md items-baseline">
+            <span class="font-mono text-mono-sm text-on-surface-variant">body-md • Plus Jakarta Sans 14px</span>
+            <p class="font-body text-body-md text-on-surface">Interface funcional, menus, descrições de perícias e controles de sessão em PT-BR.</p>
+          </div>
+          <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-[220px_1fr] gap-gutter-md items-baseline">
+            <span class="font-mono text-mono-sm text-on-surface-variant">mono-lg • JetBrains Mono 16px</span>
+            <p class="font-mono text-mono-lg text-primary tabular-nums">2d20kh1 + 5 • CA 16 • CD 13 • 9m</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Botões & Inputs -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <!-- Botões -->
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">03 • Ações</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Estados de Botões</h2>
+          </div>
+          <div class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-wrap items-center gap-gutter-md">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg">Primário (Latão)</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-sm bg-secondary text-on-secondary font-label text-label-lg">Secundário (Arcano)</button>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-transparent border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md">Fantasma</button>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-error text-on-error font-label text-label-md">Destrutivo</button>
+            <button type="button" disabled class="px-gutter-lg py-gutter-sm rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant cursor-not-allowed font-label text-label-lg">Desabilitado</button>
+          </div>
+        </div>
+
+        <!-- Inputs -->
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">04 • Formulários</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Inputs &amp; Foco</h2>
+          </div>
+          <div class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="sg-input-default" class="font-label text-label-sm text-on-surface-variant">Padrão</label>
+                <input id="sg-input-default" type="text" value="Kaelen Voss" class="rounded-sm bg-surface-container border border-outline-variant text-on-surface px-gutter-md py-gutter-sm font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="sg-input-focus" class="font-label text-label-sm text-primary">Foco Ativo (Latão)</label>
+                <input id="sg-input-focus" type="text" value="2d20kh1 + 5" class="rounded-sm bg-surface-container border border-primary text-on-surface px-gutter-md py-gutter-sm font-mono text-mono-md">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Badges, Relógios de Ameaça (0/4 a 4/4) & Card de Rolagem Pendente -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">05 • Componentes de RPG</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Tags, Relógios de Ameaça (0/4 a 4/4) &amp; Rolagem Pendente</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+          <!-- Badges + Relógios 0/4 a 4/4 -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Tags de Cena &amp; Condições</span>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-gutter-sm py-1 rounded-sm bg-primary-container border border-primary/40 font-mono text-mono-sm text-on-primary-container">D&amp;D 2024</span>
+                <span class="px-gutter-md py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">Lustre Pendurado</span>
+                <span class="px-gutter-md py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">Terreno Difícil</span>
+                <span class="px-gutter-md py-1 rounded-full bg-warning-container border border-warning/40 font-label text-label-sm text-on-warning-container">Envenenado</span>
+                <span class="px-gutter-md py-1 rounded-full bg-error-container border border-error/40 font-label text-label-sm text-on-error-container">HP Crítico</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Relógios de Ameaça (0/4 a 4/4)</span>
+              <div class="grid grid-cols-5 gap-gutter-sm">
+                <!-- 0/4 -->
+                <div class="flex flex-col items-center gap-1.5">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-label="0 de 4">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" class="text-surface-container-high"></circle>
+                    <line x1="22" y1="2" x2="22" y2="42" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                    <line x1="2" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                  </svg>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">0/4</span>
+                </div>
+                <!-- 1/4 -->
+                <div class="flex flex-col items-center gap-1.5">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-label="1 de 4">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" class="text-surface-container-high"></circle>
+                    <path d="M22 4 A18 18 0 0 1 40 22 L22 22 Z" class="fill-warning"></path>
+                    <line x1="22" y1="2" x2="22" y2="42" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                    <line x1="2" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                  </svg>
+                  <span class="font-mono text-mono-sm text-warning">1/4</span>
+                </div>
+                <!-- 2/4 -->
+                <div class="flex flex-col items-center gap-1.5">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-label="2 de 4">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" class="text-surface-container-high"></circle>
+                    <path d="M22 4 A18 18 0 0 1 40 22 L22 22 Z" class="fill-warning"></path>
+                    <path d="M40 22 A18 18 0 0 1 22 40 L22 22 Z" class="fill-primary"></path>
+                    <line x1="22" y1="2" x2="22" y2="42" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                    <line x1="2" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                  </svg>
+                  <span class="font-mono text-mono-sm text-warning">2/4</span>
+                </div>
+                <!-- 3/4 -->
+                <div class="flex flex-col items-center gap-1.5">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-label="3 de 4">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4" class="text-surface-container-high"></circle>
+                    <path d="M22 4 A18 18 0 1 1 4 22 L22 22 Z" class="fill-warning"></path>
+                    <line x1="22" y1="2" x2="22" y2="42" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                    <line x1="2" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                  </svg>
+                  <span class="font-mono text-mono-sm text-warning">3/4</span>
+                </div>
+                <!-- 4/4 -->
+                <div class="flex flex-col items-center gap-1.5">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-label="4 de 4">
+                    <circle cx="22" cy="22" r="18" class="fill-error"></circle>
+                    <line x1="22" y1="2" x2="22" y2="42" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                    <line x1="2" y1="22" x2="42" y2="22" stroke="currentColor" stroke-width="2" class="text-surface-container-low"></line>
+                  </svg>
+                  <span class="font-mono text-mono-sm text-on-error-container">4/4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card de Rolagem Pendente -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-md bg-surface-container border border-primary flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">casino</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Teste de Atletismo — CD 13</h3>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm bg-secondary-container text-on-secondary-container px-gutter-sm py-0.5 rounded-sm w-fit border border-secondary/40">
+                  Vantagem por terreno • Degraus elevados
+                </p>
+              </div>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary bg-primary-container px-gutter-md py-gutter-xs rounded-sm border border-primary/40 tabular-nums">
+                2d20kh1 + 5
+              </span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Salte sobre os degraus escorregadios para alcançar a passarela elevada antes do disparo do arqueiro.
+            </p>
+
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Aguardando rolagem determinística</span>
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">casino</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Rolar Dados</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

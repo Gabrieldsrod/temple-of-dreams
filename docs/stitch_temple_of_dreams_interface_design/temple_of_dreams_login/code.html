@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — Temple of Dreams</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9973E',
+        'on-primary': '#0F0E0D',
+        'primary-container': '#281900',
+        'on-primary-container': '#FFDEAC',
+        'secondary': '#2E7D6B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#00382D',
+        'on-secondary-container': '#A4F2DB',
+        'surface': '#0F0E0D',
+        'surface-container-low': '#171513',
+        'surface-container': '#201D1A',
+        'surface-container-high': '#2A2622',
+        'on-surface': '#EAE3D5',
+        'on-surface-variant': '#9A9286',
+        'outline': '#685D4D',
+        'outline-variant': '#382F22',
+        'error': '#B83B3B',
+        'on-error': '#FFFFFF',
+        'error-container': '#410005',
+        'on-error-container': '#FFDAD7',
+        'warning': '#D47A2A',
+        'on-warning': '#0F0E0D',
+        'warning-container': '#4E2600',
+        'on-warning-container': '#FFDCC4',
+        'mana': '#4B749F',
+        'on-mana': '#FFFFFF',
+        'mana-container': '#003257',
+        'on-mana-container': '#D0E4FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'narrative': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'narrative-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'narrative-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Topo Discreto -->
+    <header class="px-gutter-xl py-gutter-lg flex items-center justify-between">
+      <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Voltar ao início</span>
+      </a>
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-1 rounded-sm bg-primary-container border border-primary/40 text-on-primary-container">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">D&amp;D 2024</span>
+      </span>
+    </header>
+
+    <!-- Card Centralizado de Autenticação -->
+    <main class="flex-1 flex items-center justify-center px-gutter-lg py-gutter-xl">
+      <section class="w-full max-w-md flex flex-col gap-gutter-xl">
+
+        <!-- Cabeçalho da Marca -->
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <div class="w-11 h-11 rounded-sm bg-surface-container border border-primary/50 flex items-center justify-center text-primary" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V9l7-5 7 5v12"></path>
+              <path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
+            </svg>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Temple of Dreams</h1>
+          <p data-design-text-token="narrative-md" class="font-narrative text-narrative-md text-on-surface-variant">
+            Retorne ao santuário para retomar sua campanha e fichas salvas.
+          </p>
+        </div>
+
+        <!-- Card Principal -->
+        <div class="p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-lg">
+
+          <!-- Alternativas Sociais -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-sm py-gutter-sm px-gutter-md rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"></path>
+              </svg>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Google</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-sm py-gutter-sm px-gutter-md rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high hover:border-primary/40 transition-colors duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02ZM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12Zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12Z"></path>
+              </svg>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Discord</span>
+            </button>
+          </div>
+
+          <!-- Divisor -->
+          <div class="flex items-center gap-gutter-md">
+            <span class="flex-1 h-px bg-outline-variant" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ou entre com e-mail</span>
+            <span class="flex-1 h-px bg-outline-variant" aria-hidden="true"></span>
+          </div>
+
+          <!-- Formulário -->
+          <form id="login-form" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="email-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">E-mail</label>
+              <input id="email-input" type="email" required placeholder="kaelen@templeofdreams.rpg" class="w-full rounded-sm bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="password-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Senha</label>
+                <a href="#" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Esqueci minha senha</a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="password-input" type="password" required placeholder="••••••••••••" class="w-full rounded-sm bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant pl-gutter-md pr-10 py-gutter-sm font-body text-body-md focus:border-primary focus:ring-0">
+                <button id="toggle-password" type="button" aria-label="Mostrar senha" class="absolute right-2.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer pt-gutter-xs">
+              <input type="checkbox" checked class="rounded-sm bg-surface-container border-outline-variant text-primary focus:ring-primary focus:ring-offset-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Manter sessão ativa neste dispositivo</span>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-primary text-on-primary hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Entrar no Santuário</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Rodapé do Card -->
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+          Ainda não possui crônica?
+          <a href="../mesa-de-jogo/MesaDeJogo.html" class="text-primary hover:underline font-medium">Criar conta gratuita</a>
+        </p>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-password');
+      var passwordInput = document.getElementById('password-input');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Ocultar senha' : 'Mostrar senha');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Stitch Official Dark Warm Sanctuary Tokens */
+  --surface: #0f0e0d;
+  --surface-container-low: #171513;
+  --surface-container: #201d1a;
+  --surface-container-high: #2a2622;
+  --on-surface: #eae3d5;
+  --on-surface-variant: #9a9286;
+  --outline: #685d4d;
+  --outline-variant: #382f22;
+
+  --primary: #c9973e;
+  --on-primary: #0f0e0d;
+  --primary-container: #281900;
+  --on-primary-container: #ffdeac;
+
+  --secondary: #2e7d6b;
+  --on-secondary: #ffffff;
+  --secondary-container: #00382d;
+  --on-secondary-container: #a4f2db;
+
+  --error: #b83b3b;
+  --on-error: #ffffff;
+  --error-container: #410005;
+  --on-error-container: #ffdad7;
+
+  --warning: #d47a2a;
+  --on-warning: #0f0e0d;
+  --warning-container: #4e2600;
+  --on-warning-container: #ffdcc4;
+
+  --mana: #4b749f;
+  --on-mana: #ffffff;
+  --mana-container: #003257;
+  --on-mana-container: #d0e4ff;
+
+  /* shadcn/ui Semantic Mapping */
+  --background: var(--surface);
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-low);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container);
+  --popover-foreground: var(--on-surface);
+  --primary-foreground: var(--on-primary);
+  --secondary-foreground: var(--on-secondary);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--outline-variant);
+  --input: var(--outline-variant);
+  --ring: var(--primary);
+  --radius: 8px;
 }
 
 @theme inline {
+  /* Stitch Tokens */
+  --color-surface: var(--surface);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+
+  --color-mana: var(--mana);
+  --color-on-mana: var(--on-mana);
+  --color-mana-container: var(--mana-container);
+  --color-on-mana-container: var(--on-mana-container);
+
+  /* shadcn/ui Tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Typography Families */
+  --font-headline: var(--font-cinzel), serif;
+  --font-narrative: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-title: var(--font-jakarta), system-ui, sans-serif;
+  --font-label: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  /* Stitch Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
 }
