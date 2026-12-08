@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: temple-of-dreams-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-temple}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-temple_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-temple_of_dreams}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - temple_of_dreams_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: temple-of-dreams-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - temple_of_dreams_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  temple_of_dreams_pgdata:
+  temple_of_dreams_redisdata:
