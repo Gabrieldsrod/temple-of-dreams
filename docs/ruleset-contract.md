@@ -1,62 +1,88 @@
-# Temple of Dreams — Arquitetura do Sistema
+# Temple of Dreams — Contrato Multi-Sistema (`RulesetPlugin`)
 
-## 1. Princípio Fundamental
-O **Temple of Dreams** separa estritamente **Estado e Regras** (determinísticos, no backend) de **Narrativa e Adjudicação Criativa** (assistidas por IA). O jogo é modelado como um **multiplayer de 1 jogador**: toda ação entra como um comando validado e sai como um evento persistido.
+## 1. Objetivo
+Permitir que o **Temple of Dreams** suporte múltiplos sistemas de RPG (iniciando com **D&D 2024 / SRD 5.2** e podendo adicionar *Call of Cthulhu*, *Pathfinder*, *Ordem Paranormal*, etc.) sem alterar o núcleo (`@temple-of-dreams/core-engine`) nem o banco de dados.
 
 ---
 
-## 2. Topologia do Monorepo
+## 2. Responsabilidades
 
-```text
-temple-of-dreams/
-├── apps/
-│   ├── api/                  # NestJS (REST + SSE, Drizzle ORM, Orquestrador IA)
-│   └── web/                  # Next.js (App Router, Tailwind CSS, shadcn/ui)
-├── packages/
-│   ├── core-engine/          # @temple-of-dreams/core-engine (agnóstico, 100% puro)
-│   ├── ruleset-dnd2024/      # @temple-of-dreams/ruleset-dnd2024 (cartucho D&D 2024)
-│   └── shared/               # @temple-of-dreams/shared (contratos Zod e DTOs)
-└── docs/                     # Especificações técnicas e contratos
+| Pacote | O que faz | O que NÃO faz |
+| :--- | :--- | :--- |
+| `@temple-of-dreams/core-engine` | Parser de dados (`1d20kh1+5`), máquina de estados de turno, registro de plugins e tipos base de eventos. | Não conhece CA, atributos de D&D, magias ou perícias específicas. |
+| `@temple-of-dreams/ruleset-dnd2024` | Implementa `RulesetPlugin` para D&D 2024: schema Zod da ficha, cálculos derivados, resolução de testes/ataques e compêndio SRD 5.2. | Não acessa banco de dados, HTTP ou SDKs de IA. |
+
+---
+
+## 3. Interface Base (`RulesetPlugin`)
+
+Todo cartucho de sistema deve exportar um objeto que implemente o contrato abaixo (definido em `packages/core-engine`):
+
+```ts
+import { z } from 'zod';
+
+export interface DiceRollResult {
+  formula: string;
+  rolls: number[];
+  kept: number[];
+  modifier: number;
+  total: number;
+  isCriticalSuccess?: boolean;
+  isCriticalFailure?: boolean;
+}
+
+export interface ActionResolution {
+  success: boolean;
+  summary: string;
+  mutations: StateMutation[]; // Alterações determinísticas a aplicar na ficha/combate
+}
+
+export interface RulesetPlugin<TSheet = unknown> {
+  readonly id: string;            // ex.: 'dnd-2024'
+  readonly name: string;          // ex.: 'D&D 5e (2024 / SRD 5.2)'
+  readonly version: string;       // ex.: '1.0.0'
+
+  // Validação e derivação de ficha
+  readonly sheetSchema: z.ZodType<TSheet>;
+  computeDerivedStats(sheet: TSheet): TSheet;
+  validateCharacterCreation(sheet: TSheet, mode: 'GUIDED' | 'HOMEBREW'): {
+    valid: boolean;
+    errors: string[];
+  };
+
+  // Resolução mecânica
+  resolveSkillCheck(params: {
+    sheet: TSheet;
+    skillId: string;
+    dc: number;
+    roll: DiceRollResult;
+    advantageState?: 'NORMAL' | 'ADVANTAGE' | 'DISADVANTAGE';
+  }): ActionResolution;
+
+  resolveAttack(params: {
+    attacker: TSheet;
+    targetAc: number;
+    attackRoll: DiceRollResult;
+    damageRoll?: DiceRollResult;
+    weaponId?: string;
+  }): ActionResolution;
+
+  applyDamage(sheet: TSheet, amount: number, damageType: string): {
+    updatedSheet: TSheet;
+    triggeredConditions: string[]; // ex.: 'UNCONSCIOUS'
+  };
+
+  // Metadados para UI e Mestre IA
+  getSkillsList(): Array<{ id: string; name: string; ability: string }>;
+  getConditionsList(): Array<{ id: string; name: string; description: string }>;
+}
 ```
 
 ---
 
-## 3. Fluxo de Ação (Command -> Event)
-
-1. **Intenção do Jogador (`apps/web`):** O jogador envia uma ação livre (texto) ou uma ação mecânica (ex.: atacar com espada longa, usar magia, rolar teste pendente) junto com o `expected_version` da campanha.
-2. **Validação e Lock (`apps/api`):** O NestJS verifica permissão em `campaign_members`, checa `campaigns.version` (*Optimistic Locking*) e valida se a ação é permitida na `turn_phase` atual.
-3. **Resolução (`core-engine` + `ruleset` + `AI GM`):**
-   - Se for uma ação narrativa/criativa: o Orquestrador IA avalia a intenção e retorna um JSON estruturado (ex.: pedir teste de Atletismo CD 13). O backend salva `turn_phase = 'AWAITING_ROLL'` e `pending_interaction`.
-   - Se for uma rolagem/ação mecânica: o `core-engine` executa a rolagem, o `ruleset` calcula o impacto (dano, condições, gasto de recursos) e atualiza o estado.
-4. **Persistência Transacional (PostgreSQL):** Em uma única transação:
-   - Atualiza estado vivo (`campaigns`, `characters`, `active_encounters`).
-   - Insere evento imutável em `campaign_events` com `seq = last_seq + 1`.
-   - Incrementa `campaigns.version`.
-5. **Streaming / Broadcast:**
-   - **MVP (Solo):** A API faz streaming da narração e dos eventos de estado via **SSE (Server-Sent Events)**.
-   - **Futuro (Multiplayer):** Os eventos são publicados no **Redis Pub/Sub** e distribuídos via **WebSockets** para todos os membros conectados na sala `campaign:{id}`.
-
----
-
-## 4. Máquina de Estados do Turno (`turn_phase`)
-
-| Fase | Comportamento | Recuperação após F5 |
-| :--- | :--- | :--- |
-| `FREE_PLAY` | Exploração livre; aceita texto narrativo ou ações fora de combate. | Carrega histórico recente, ficha e estado da cena. |
-| `AWAITING_ROLL` | Aguardando rolagem específica solicitada pelo motor/IA. | Renderiza o card interativo do teste salvo em `pending_interaction`. |
-| `COMBAT_ACTIVE` | Combate por turnos ativo em `active_encounters`. | Restaura ordem de iniciativa, HP de inimigos e destaca o ator da vez. |
-| `AI_GENERATING` | Lock temporário enquanto o LLM processa (com timeout de segurança). | Evita comandos duplicados; libera automaticamente em caso de falha/timeout. |
-
----
-
-## 5. Histórias Prontas, Adaptáveis e Originais (Blueprints)
-Aventuras não são blocos estáticos de texto, mas **Blueprints estruturados** (`blueprints.structure` em JSONB) contendo:
-- Premissa, tom e nível inicial recomendado.
-- Locais iniciais e conexões.
-- Elenco de NPCs base (motivações, segredos, status inicial).
-- Ganchos de trama, gatilhos e tabelas de encontros.
-
-**Modos de uso:**
-- **Jogar pronta:** Instancia uma `campaign` referenciando o `blueprint_id` oficial.
-- **Adaptar (*Fork*):** Clona o registro em `blueprints` com `parent_blueprint_id` preenchido, permitindo editar vilões, NPCs e ganchos antes ou durante a campanha.
-- **Criar do zero:** Montagem guiada (manual ou assistida por IA) que gera um novo Blueprint válido.
+## 4. Escopo Inicial do `ruleset-dnd2024` (M1)
+Para manter o MVP enxuto e jogável:
+- **Atributos e Modificadores:** FOR, DES, CON, INT, SAB, CAR + Bônus de Proficiência por nível.
+- **Criação de Ficha (Níveis 1–3):** Modos `GUIDED` (regras SRD 5.2) e `HOMEBREW` (livre).
+- **Combate Base:** Iniciativa, CA (sem armadura, leve, média, pesada + escudo), ataques corpo a corpo/distância, vantagem/desvantagem, acerto crítico (dobra dados de dano), condições básicas (`PRONE`, `POISONED`, `RESTRAINED`, `UNCONSCIOUS`) e testes contra morte.
+- **Descansos:** Descanso Curto (Dados de Vida) e Descanso Longo (recuperação de HP e espaços de magia).
