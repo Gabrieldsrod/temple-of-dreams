@@ -32,6 +32,7 @@ describe('AppController (e2e)', () => {
       expect.objectContaining({
         status: 'ok',
         service: 'api',
+        database: 'up',
       }),
     );
     expect(typeof response.body.timestamp).toBe('string');
