@@ -24,7 +24,7 @@ Modelos de aventuras prontas, customizadas ou adaptadas (*fork*).
 - `premise` (text, not null)
 - `is_official` (boolean, default false)
 - `is_public` (boolean, default false)
-- `structure` (jsonb, not null — nós de trama, locais iniciais, NPCs base, ganchos e tabelas de encontro)
+- `structure` (jsonb, not null — nós de trama, locais iniciais, NPCs base, ganchos, tabelas de encontro e `initial_maps`: lista opcional de mapas base clonados para a tabela `maps` ao instanciar ou fazer *fork* de uma campanha)
 - `created_at` / `updated_at` (timestamptz)
 
 ## 3. `campaigns`
@@ -36,7 +36,7 @@ Instância jogável de uma campanha (estado vivo + máquina de estados do turno)
 - `status` (text, not null — `'ACTIVE' | 'PAUSED' | 'COMPLETED' | 'ARCHIVED'`)
 - `turn_phase` (text, not null — `'FREE_PLAY' | 'AWAITING_ROLL' | 'COMBAT_ACTIVE' | 'AI_GENERATING'`)
 - `pending_interaction` (jsonb, nullable — rolagem ou escolha pendente para sobreviver a F5)
-- `scene_state` (jsonb, not null — `{ location_id, description, tags: string[], clocks: [] }`)
+- `scene_state` (jsonb, not null — `{ location_id, description, tags: string[], clocks: [], active_map_id: uuid | null, party_position?: { node_id?: string, zone_id?: string, x?: number, y?: number } }`)
 - `last_seq` (integer, not null, default 0 — último número sequencial de `campaign_events`)
 - `version` (integer, not null, default 1 — controle de concorrência otimista)
 - `created_at` / `updated_at` (timestamptz)
@@ -89,9 +89,10 @@ Log imutável de toda ação, rolagem, mudança de estado e narração.
 Estado vivo do combate em andamento (no máximo 1 ativo por campanha).
 - `id` (uuid, PK)
 - `campaign_id` (uuid, FK -> `campaigns.id`, unique, on delete cascade)
+- `map_id` (uuid, FK -> `maps.id`, on delete set null, nullable — mapa de zona ou battlemap tático associado ao encontro)
 - `round` (integer, not null, default 1)
 - `active_turn_index` (integer, not null, default 0)
-- `initiative_order` (jsonb, not null — lista ordenada de combatentes, HP de inimigos, condições e ações restantes no turno)
+- `initiative_order` (jsonb, not null — lista ordenada de combatentes, HP de inimigos, condições, ações restantes no turno e posição espacial opcional `position?: { zone_id?: string, x?: number, y?: number }`)
 - `environment_tags` (jsonb, not null, default `'[]'`)
 - `updated_at` (timestamptz, default now)
 
@@ -107,3 +108,16 @@ Fonte de verdade narrativa para impedir alucinação da IA.
 - `embedding` (vector(768), nullable — ajustável conforme modelo de embedding escolhido no M3)
 - `updated_at` (timestamptz, default now)
 - **Índices:** `(campaign_id, entity_type)` + índice HNSW em `embedding` (no M3).
+
+## 10. `maps` (Sistema Unificado de Mapas)
+Representa os três níveis espaciais na mesma estrutura hierárquica: Exploração (Mundo/Região), Zonas conectadas e Battlemap em Grid 2D Tático.
+- `id` (uuid, PK)
+- `campaign_id` (uuid, FK -> `campaigns.id`, on delete cascade, not null)
+- `parent_map_id` (uuid, FK -> `maps.id`, on delete set null, nullable — permite hierarquia Mundo -> Região -> Masmorra/Combate)
+- `name` (text, not null)
+- `map_type` (text, not null — `'WORLD' | 'REGION' | 'ZONE' | 'TACTICAL_GRID'`)
+- `image_url` (text, nullable)
+- `config` (jsonb, not null, default `'{}'` — estrutura flexível conforme o tipo: dimensões/escala do grid, nós e conexões de exploração, ou zonas com tags de cena vinculadas)
+- `fog_of_war` (jsonb, not null, default `'{}'` — áreas/nós revelados ou máscara de células visíveis)
+- `created_at` / `updated_at` (timestamptz, default now)
+- **Índice:** `(campaign_id, map_type)`

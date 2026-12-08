@@ -60,3 +60,10 @@ Aventuras não são blocos estáticos de texto, mas **Blueprints estruturados** 
 - **Jogar pronta:** Instancia uma `campaign` referenciando o `blueprint_id` oficial.
 - **Adaptar (*Fork*):** Clona o registro em `blueprints` com `parent_blueprint_id` preenchido, permitindo editar vilões, NPCs e ganchos antes ou durante a campanha.
 - **Criar do zero:** Montagem guiada (manual ou assistida por IA) que gera um novo Blueprint válido.
+
+---
+
+## 6. Estado Espacial e Mapas (Fonte Única da Verdade)
+O backend (`core-engine` + regras do sistema) é sempre a **fonte única da verdade** para posições de personagens/tokens, conexões entre nós/zonas, distâncias e alcance (em mapas de exploração, zonas ou grid 2D tático).
+- A IA **nunca** calcula coordenadas, alcances ou altera posições diretamente: recebe do backend fatos espaciais já traduzidos (ex.: zona atual, inimigos em alcance corpo a corpo, tags do ambiente).
+- Qualquer movimentação ou mudança de mapa proposta pela IA ocorre apenas via **Tool Calling** validado pelo backend antes de persistir em `maps`, `campaigns.scene_state` e `active_encounters`.
