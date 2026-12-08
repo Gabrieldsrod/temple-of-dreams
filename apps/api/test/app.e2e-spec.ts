@@ -23,6 +23,20 @@ describe('AppController (e2e)', () => {
       .expect('Hello World!');
   });
 
+  it('/health (GET)', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/health')
+      .expect(200);
+
+    expect(response.body).toEqual(
+      expect.objectContaining({
+        status: 'ok',
+        service: 'api',
+      }),
+    );
+    expect(typeof response.body.timestamp).toBe('string');
+  });
+
   afterEach(async () => {
     await app.close();
   });
