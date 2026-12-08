@@ -1,0 +1,593 @@
+{
+  "srdVersion": "5.2.1",
+  "classes": [
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "hitDie": "d10",
+      "primaryAbilities": ["str", "dex"],
+      "savingThrows": ["str", "con"],
+      "spellcastingAbility": null,
+      "featuresByLevel": {
+        "1": ["Fighting Style", "Second Wind", "Weapon Mastery"],
+        "2": ["Action Surge", "Tactical Mind"],
+        "3": ["Fighter Subclass"]
+      }
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "hitDie": "d8",
+      "primaryAbilities": ["dex"],
+      "savingThrows": ["dex", "int"],
+      "spellcastingAbility": null,
+      "featuresByLevel": {
+        "1": ["Expertise", "Sneak Attack (1d6)", "Thieves' Cant", "Weapon Mastery"],
+        "2": ["Cunning Action"],
+        "3": ["Rogue Subclass", "Sneak Attack (2d6)", "Steady Aim"]
+      }
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "hitDie": "d6",
+      "primaryAbilities": ["int"],
+      "savingThrows": ["int", "wis"],
+      "spellcastingAbility": "int",
+      "featuresByLevel": {
+        "1": ["Spellcasting", "Ritual Adept", "Arcane Recovery"],
+        "2": ["Scholar"],
+        "3": ["Wizard Subclass"]
+      },
+      "spellSlotsByLevel": {
+        "1": { "1": 2 },
+        "2": { "1": 3 },
+        "3": { "1": 4, "2": 2 }
+      }
+    },
+    {
+      "id": "cleric",
+      "name": "Cleric",
+      "hitDie": "d8",
+      "primaryAbilities": ["wis"],
+      "savingThrows": ["wis", "cha"],
+      "spellcastingAbility": "wis",
+      "featuresByLevel": {
+        "1": ["Spellcasting", "Divine Order"],
+        "2": ["Channel Divinity", "Divine Spark", "Turn Undead"],
+        "3": ["Cleric Subclass"]
+      },
+      "spellSlotsByLevel": {
+        "1": { "1": 2 },
+        "2": { "1": 3 },
+        "3": { "1": 4, "2": 2 }
+      }
+    }
+  ],
+  "species": [
+    {
+      "id": "human",
+      "name": "Human",
+      "speedFt": 30,
+      "darkvisionFt": 0,
+      "traits": ["Resourceful (Heroic Inspiration on Long Rest)", "Skillful", "Versatile"]
+    },
+    {
+      "id": "elf",
+      "name": "Elf",
+      "speedFt": 30,
+      "darkvisionFt": 60,
+      "traits": ["Darkvision 60 ft.", "Elven Lineage", "Fey Ancestry", "Keen Senses", "Trance"]
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "speedFt": 30,
+      "darkvisionFt": 120,
+      "traits": ["Darkvision 120 ft.", "Dwarven Resilience", "Dwarven Toughness (+1 HP/level)", "Stonecunning"]
+    },
+    {
+      "id": "halfling",
+      "name": "Halfling",
+      "speedFt": 30,
+      "darkvisionFt": 0,
+      "traits": ["Brave", "Halfling Nimbleness", "Luck", "Naturally Stealthy"]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "longsword",
+      "name": "Longsword",
+      "category": "WEAPON",
+      "quantity": 1,
+      "equipped": false,
+      "weapon": { "kind": "MELEE", "damageFormula": "1d8", "damageType": "slashing", "finesse": false, "mastery": "Sap" }
+    },
+    {
+      "id": "greatsword",
+      "name": "Greatsword",
+      "category": "WEAPON",
+      "quantity": 1,
+      "equipped": false,
+      "weapon": { "kind": "MELEE", "damageFormula": "2d6", "damageType": "slashing", "finesse": false, "mastery": "Graze" }
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger",
+      "category": "WEAPON",
+      "quantity": 1,
+      "equipped": false,
+      "weapon": { "kind": "MELEE", "damageFormula": "1d4", "damageType": "piercing", "finesse": true, "mastery": "Nick" }
+    },
+    {
+      "id": "shortsword",
+      "name": "Shortsword",
+      "category": "WEAPON",
+      "quantity": 1,
+      "equipped": false,
+      "weapon": { "kind": "MELEE", "damageFormula": "1d6", "damageType": "piercing", "finesse": true, "mastery": "Vex" }
+    },
+    {
+      "id": "shortbow",
+      "name": "Shortbow",
+      "category": "WEAPON",
+      "quantity": 1,
+      "equipped": false,
+      "weapon": { "kind": "RANGED", "damageFormula": "1d6", "damageType": "piercing", "finesse": false, "mastery": "Vex" }
+    },
+    {
+      "id": "mace",
+      "name": "Mace",
+      "category": "WEAPON",
+      "quantity": 1,
+      "equipped": false,
+      "weapon": { "kind": "MELEE", "damageFormula": "1d6", "damageType": "bludgeoning", "finesse": false, "mastery": "Sap" }
+    },
+    {
+      "id": "quarterstaff",
+      "name": "Quarterstaff",
+      "category": "WEAPON",
+      "quantity": 1,
+      "equipped": false,
+      "weapon": { "kind": "MELEE", "damageFormula": "1d6", "damageType": "bludgeoning", "finesse": false, "mastery": "Topple" }
+    },
+    {
+      "id": "leather-armor",
+      "name": "Leather Armor",
+      "category": "ARMOR",
+      "quantity": 1,
+      "equipped": false,
+      "armor": { "type": "LIGHT", "baseAc": 11 }
+    },
+    {
+      "id": "studded-leather",
+      "name": "Studded Leather Armor",
+      "category": "ARMOR",
+      "quantity": 1,
+      "equipped": false,
+      "armor": { "type": "LIGHT", "baseAc": 12 }
+    },
+    {
+      "id": "scale-mail",
+      "name": "Scale Mail",
+      "category": "ARMOR",
+      "quantity": 1,
+      "equipped": false,
+      "armor": { "type": "MEDIUM", "baseAc": 14 }
+    },
+    {
+      "id": "chain-mail",
+      "name": "Chain Mail",
+      "category": "ARMOR",
+      "quantity": 1,
+      "equipped": false,
+      "armor": { "type": "HEAVY", "baseAc": 16 }
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "category": "SHIELD",
+      "quantity": 1,
+      "equipped": false,
+      "shieldBonus": 2
+    },
+    {
+      "id": "potion-of-healing",
+      "name": "Potion of Healing",
+      "category": "CONSUMABLE",
+      "quantity": 1,
+      "equipped": false,
+      "healFormula": "2d4+2"
+    }
+  ],
+  "spells": [
+    {
+      "id": "fire-bolt",
+      "name": "Fire Bolt",
+      "level": 0,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "120 ft.",
+      "classes": ["wizard"],
+      "resolution": "SPELL_ATTACK",
+      "formula": "1d10",
+      "damageType": "fire",
+      "summary": "Hurl a mote of fire at a creature or object within range."
+    },
+    {
+      "id": "ray-of-frost",
+      "name": "Ray of Frost",
+      "level": 0,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "60 ft.",
+      "classes": ["wizard"],
+      "resolution": "SPELL_ATTACK",
+      "formula": "1d8",
+      "damageType": "cold",
+      "summary": "A frigid beam deals cold damage and reduces target speed by 10 ft."
+    },
+    {
+      "id": "sacred-flame",
+      "name": "Sacred Flame",
+      "level": 0,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "60 ft.",
+      "classes": ["cleric"],
+      "resolution": "SAVING_THROW",
+      "saveAbility": "dex",
+      "formula": "1d8",
+      "damageType": "radiant",
+      "summary": "Flame-like radiance descends on a creature; ignores cover."
+    },
+    {
+      "id": "guidance",
+      "name": "Guidance",
+      "level": 0,
+      "school": "Divination",
+      "castingTime": "Action",
+      "range": "Touch",
+      "classes": ["cleric"],
+      "resolution": "UTILITY",
+      "formula": "1d4",
+      "summary": "Add 1d4 to ability checks made with a chosen skill while concentrating."
+    },
+    {
+      "id": "mage-hand",
+      "name": "Mage Hand",
+      "level": 0,
+      "school": "Conjuration",
+      "castingTime": "Action",
+      "range": "30 ft.",
+      "classes": ["wizard"],
+      "resolution": "UTILITY",
+      "summary": "Create a spectral floating hand to manipulate objects up to 10 pounds."
+    },
+    {
+      "id": "minor-illusion",
+      "name": "Minor Illusion",
+      "level": 0,
+      "school": "Illusion",
+      "castingTime": "Action",
+      "range": "30 ft.",
+      "classes": ["wizard"],
+      "resolution": "UTILITY",
+      "summary": "Create a sound or a stationary image of an object within range."
+    },
+    {
+      "id": "magic-missile",
+      "name": "Magic Missile",
+      "level": 1,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "120 ft.",
+      "classes": ["wizard"],
+      "resolution": "AUTO_HIT",
+      "formula": "3d4+3",
+      "damageType": "force",
+      "summary": "Three glowing darts of magical force automatically strike chosen targets."
+    },
+    {
+      "id": "shield-spell",
+      "name": "Shield",
+      "level": 1,
+      "school": "Abjuration",
+      "castingTime": "Reaction",
+      "range": "Self",
+      "classes": ["wizard"],
+      "resolution": "UTILITY",
+      "summary": "Gain +5 bonus to AC until the start of your next turn."
+    },
+    {
+      "id": "mage-armor",
+      "name": "Mage Armor",
+      "level": 1,
+      "school": "Abjuration",
+      "castingTime": "Action",
+      "range": "Touch",
+      "classes": ["wizard"],
+      "resolution": "UTILITY",
+      "summary": "Target's unarmored base AC becomes 13 + Dexterity modifier for 8 hours."
+    },
+    {
+      "id": "burning-hands",
+      "name": "Burning Hands",
+      "level": 1,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "Self (15-ft. Cone)",
+      "classes": ["wizard"],
+      "resolution": "SAVING_THROW",
+      "saveAbility": "dex",
+      "formula": "3d6",
+      "damageType": "fire",
+      "summary": "A thin sheet of flames scorches creatures in a 15-foot cone."
+    },
+    {
+      "id": "thunderwave",
+      "name": "Thunderwave",
+      "level": 1,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "Self (15-ft. Cube)",
+      "classes": ["wizard"],
+      "resolution": "SAVING_THROW",
+      "saveAbility": "con",
+      "formula": "2d8",
+      "damageType": "thunder",
+      "summary": "A wave of thunderous force deals thunder damage and pushes creatures 10 ft."
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "level": 1,
+      "school": "Enchantment",
+      "castingTime": "Action",
+      "range": "60 ft.",
+      "classes": ["wizard"],
+      "resolution": "SAVING_THROW",
+      "saveAbility": "wis",
+      "summary": "Creatures in a 5-foot sphere make a Wisdom save or become Incapacitated/Unconscious."
+    },
+    {
+      "id": "cure-wounds",
+      "name": "Cure Wounds",
+      "level": 1,
+      "school": "Abjuration",
+      "castingTime": "Action",
+      "range": "Touch",
+      "classes": ["cleric"],
+      "resolution": "HEAL",
+      "formula": "2d8",
+      "summary": "Touch a creature to restore 2d8 + spellcasting modifier Hit Points (SRD 5.2)."
+    },
+    {
+      "id": "healing-word",
+      "name": "Healing Word",
+      "level": 1,
+      "school": "Abjuration",
+      "castingTime": "Bonus Action",
+      "range": "60 ft.",
+      "classes": ["cleric"],
+      "resolution": "HEAL",
+      "formula": "2d4",
+      "summary": "Restore 2d4 + spellcasting modifier Hit Points to a creature within 60 ft. (SRD 5.2)."
+    },
+    {
+      "id": "guiding-bolt",
+      "name": "Guiding Bolt",
+      "level": 1,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "120 ft.",
+      "classes": ["cleric"],
+      "resolution": "SPELL_ATTACK",
+      "formula": "4d6",
+      "damageType": "radiant",
+      "summary": "Flash of light deals radiant damage and grants Advantage on the next attack."
+    },
+    {
+      "id": "bless",
+      "name": "Bless",
+      "level": 1,
+      "school": "Enchantment",
+      "castingTime": "Action",
+      "range": "30 ft.",
+      "classes": ["cleric"],
+      "resolution": "UTILITY",
+      "formula": "1d4",
+      "summary": "Up to three creatures add 1d4 to attack rolls and saving throws."
+    },
+    {
+      "id": "misty-step",
+      "name": "Misty Step",
+      "level": 2,
+      "school": "Conjuration",
+      "castingTime": "Bonus Action",
+      "range": "Self",
+      "classes": ["wizard"],
+      "resolution": "UTILITY",
+      "summary": "Teleport up to 30 feet to an unoccupied space you can see."
+    },
+    {
+      "id": "scorching-ray",
+      "name": "Scorching Ray",
+      "level": 2,
+      "school": "Evocation",
+      "castingTime": "Action",
+      "range": "120 ft.",
+      "classes": ["wizard"],
+      "resolution": "SPELL_ATTACK",
+      "formula": "2d6",
+      "damageType": "fire",
+      "summary": "Hurl three fiery rays, each making a ranged spell attack for 2d6 fire damage."
+    },
+    {
+      "id": "hold-person",
+      "name": "Hold Person",
+      "level": 2,
+      "school": "Enchantment",
+      "castingTime": "Action",
+      "range": "60 ft.",
+      "classes": ["wizard", "cleric"],
+      "resolution": "SAVING_THROW",
+      "saveAbility": "wis",
+      "summary": "Paralyze a humanoid on a failed Wisdom saving throw."
+    },
+    {
+      "id": "spiritual-weapon",
+      "name": "Spiritual Weapon",
+      "level": 2,
+      "school": "Evocation",
+      "castingTime": "Bonus Action",
+      "range": "60 ft.",
+      "classes": ["cleric"],
+      "resolution": "SPELL_ATTACK",
+      "formula": "1d8",
+      "damageType": "force",
+      "summary": "Create a floating spectral force weapon that strikes as a Bonus Action."
+    }
+  ],
+  "monsters": [
+    {
+      "id": "giant-rat",
+      "name": "Giant Rat",
+      "size": "SMALL",
+      "creatureType": "Beast",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 13,
+      "hp": 7,
+      "speedFt": 30,
+      "abilities": { "str": 7, "dex": 16, "con": 11, "int": 2, "wis": 10, "cha": 4 },
+      "attacks": [{ "name": "Bite", "kind": "MELEE", "toHit": 5, "damageFormula": "1d4+3", "damageType": "piercing" }]
+    },
+    {
+      "id": "bandit",
+      "name": "Bandit",
+      "size": "MEDIUM",
+      "creatureType": "Humanoid",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 12,
+      "hp": 11,
+      "speedFt": 30,
+      "abilities": { "str": 11, "dex": 12, "con": 12, "int": 10, "wis": 10, "cha": 10 },
+      "attacks": [
+        { "name": "Scimitar", "kind": "MELEE", "toHit": 3, "damageFormula": "1d6+1", "damageType": "slashing" },
+        { "name": "Light Crossbow", "kind": "RANGED", "toHit": 3, "damageFormula": "1d8+1", "damageType": "piercing" }
+      ]
+    },
+    {
+      "id": "kobold-warrior",
+      "name": "Kobold Warrior",
+      "size": "SMALL",
+      "creatureType": "Dragon",
+      "cr": "1/8",
+      "xp": 25,
+      "ac": 14,
+      "hp": 7,
+      "speedFt": 30,
+      "abilities": { "str": 7, "dex": 15, "con": 9, "int": 8, "wis": 7, "cha": 8 },
+      "attacks": [{ "name": "Dagger", "kind": "MELEE", "toHit": 4, "damageFormula": "1d4+2", "damageType": "piercing" }]
+    },
+    {
+      "id": "goblin-warrior",
+      "name": "Goblin Warrior",
+      "size": "SMALL",
+      "creatureType": "Fey",
+      "cr": "1/4",
+      "xp": 50,
+      "ac": 15,
+      "hp": 10,
+      "speedFt": 30,
+      "abilities": { "str": 8, "dex": 15, "con": 10, "int": 10, "wis": 8, "cha": 8 },
+      "attacks": [
+        { "name": "Scimitar", "kind": "MELEE", "toHit": 4, "damageFormula": "1d6+2", "damageType": "slashing" },
+        { "name": "Shortbow", "kind": "RANGED", "toHit": 4, "damageFormula": "1d6+2", "damageType": "piercing" }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "size": "MEDIUM",
+      "creatureType": "Undead",
+      "cr": "1/4",
+      "xp": 50,
+      "ac": 14,
+      "hp": 13,
+      "speedFt": 30,
+      "abilities": { "str": 10, "dex": 16, "con": 15, "int": 6, "wis": 8, "cha": 5 },
+      "attacks": [
+        { "name": "Shortsword", "kind": "MELEE", "toHit": 5, "damageFormula": "1d6+3", "damageType": "piercing" },
+        { "name": "Shortbow", "kind": "RANGED", "toHit": 5, "damageFormula": "1d6+3", "damageType": "piercing" }
+      ]
+    },
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "size": "MEDIUM",
+      "creatureType": "Beast",
+      "cr": "1/4",
+      "xp": 50,
+      "ac": 12,
+      "hp": 11,
+      "speedFt": 40,
+      "abilities": { "str": 14, "dex": 15, "con": 12, "int": 3, "wis": 12, "cha": 6 },
+      "attacks": [{ "name": "Bite", "kind": "MELEE", "toHit": 4, "damageFormula": "1d6+2", "damageType": "piercing" }]
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "size": "MEDIUM",
+      "creatureType": "Undead",
+      "cr": "1/4",
+      "xp": 50,
+      "ac": 8,
+      "hp": 15,
+      "speedFt": 20,
+      "abilities": { "str": 13, "dex": 6, "con": 16, "int": 3, "wis": 6, "cha": 5 },
+      "attacks": [{ "name": "Slam", "kind": "MELEE", "toHit": 3, "damageFormula": "1d8+1", "damageType": "bludgeoning" }]
+    },
+    {
+      "id": "tough",
+      "name": "Tough",
+      "size": "MEDIUM",
+      "creatureType": "Humanoid",
+      "cr": "1/2",
+      "xp": 100,
+      "ac": 12,
+      "hp": 32,
+      "speedFt": 30,
+      "abilities": { "str": 15, "dex": 12, "con": 14, "int": 10, "wis": 10, "cha": 11 },
+      "attacks": [{ "name": "Mace", "kind": "MELEE", "toHit": 4, "damageFormula": "1d6+2", "damageType": "bludgeoning" }]
+    },
+    {
+      "id": "giant-spider",
+      "name": "Giant Spider",
+      "size": "LARGE",
+      "creatureType": "Beast",
+      "cr": "1",
+      "xp": 200,
+      "ac": 14,
+      "hp": 26,
+      "speedFt": 30,
+      "abilities": { "str": 14, "dex": 16, "con": 12, "int": 2, "wis": 11, "cha": 4 },
+      "attacks": [{ "name": "Bite", "kind": "MELEE", "toHit": 5, "damageFormula": "1d8+3", "damageType": "piercing" }]
+    },
+    {
+      "id": "bugbear-warrior",
+      "name": "Bugbear Warrior",
+      "size": "MEDIUM",
+      "creatureType": "Fey",
+      "cr": "1",
+      "xp": 200,
+      "ac": 14,
+      "hp": 33,
+      "speedFt": 30,
+      "abilities": { "str": 15, "dex": 14, "con": 13, "int": 8, "wis": 11, "cha": 9 },
+      "attacks": [{ "name": "Light Hammer", "kind": "MELEE", "toHit": 4, "damageFormula": "3d4+2", "damageType": "bludgeoning" }]
+    }
+  ]
+}

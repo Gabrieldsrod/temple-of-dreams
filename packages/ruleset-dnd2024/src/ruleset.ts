@@ -8,6 +8,8 @@ import {
   Dnd2024SheetSchema,
   getAbilityModifier,
   getProficiencyBonus,
+  getSpellAttackBonus,
+  getSpellSaveDc,
   type Dnd2024Sheet,
 } from './sheet.schema.js';
 
@@ -40,6 +42,9 @@ export const dnd2024Ruleset: RulesetPlugin<Dnd2024Sheet> = {
     const isPerceptionProficient =
       sheet.proficientSkills.includes('perception');
 
+    const spellSaveDc = getSpellSaveDc(sheet);
+    const spellAttackBonus = getSpellAttackBonus(sheet);
+
     return {
       ...sheet,
       derived: {
@@ -48,6 +53,8 @@ export const dnd2024Ruleset: RulesetPlugin<Dnd2024Sheet> = {
         initiative: dexMod,
         passivePerception:
           10 + wisMod + (isPerceptionProficient ? proficiencyBonus : 0),
+        ...(spellSaveDc !== undefined ? { spellSaveDc } : {}),
+        ...(spellAttackBonus !== undefined ? { spellAttackBonus } : {}),
       },
     };
   },

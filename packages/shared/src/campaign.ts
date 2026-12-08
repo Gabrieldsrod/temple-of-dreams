@@ -46,6 +46,8 @@ export const CampaignEventTypeSchema = z.enum([
   'GM_NARRATION',
   'COMBAT_STARTED',
   'COMBAT_ENDED',
+  'MAP_MOVED',
+  'DEED_RECORDED',
 ]);
 export type CampaignEventType = z.infer<typeof CampaignEventTypeSchema>;
 
