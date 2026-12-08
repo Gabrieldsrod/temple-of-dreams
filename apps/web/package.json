@@ -10,6 +10,7 @@
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@temple-of-dreams/shared": "workspace:*",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

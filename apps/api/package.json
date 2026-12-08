@@ -28,6 +28,9 @@
     "@nestjs/core": "^12.0.1",
     "@nestjs/observe": "^0.3.0",
     "@nestjs/platform-express": "^12.0.1",
+    "@temple-of-dreams/core-engine": "workspace:*",
+    "@temple-of-dreams/ruleset-dnd2024": "workspace:*",
+    "@temple-of-dreams/shared": "workspace:*",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },

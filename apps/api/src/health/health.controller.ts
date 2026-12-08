@@ -1,19 +1,17 @@
 import { Controller, Get } from '@nestjs/common';
-
-export interface HealthResponse {
-  status: 'ok';
-  service: 'api';
-  timestamp: string;
-}
+import {
+  HealthResponseSchema,
+  type HealthResponse,
+} from '@temple-of-dreams/shared';
 
 @Controller('health')
 export class HealthController {
   @Get()
   getHealth(): HealthResponse {
-    return {
+    return HealthResponseSchema.parse({
       status: 'ok',
       service: 'api',
       timestamp: new Date().toISOString(),
-    };
+    });
   }
 }
