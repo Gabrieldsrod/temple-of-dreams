@@ -44,9 +44,12 @@ Especificação visual oficial extraída e sincronizada com os protótipos valid
 
 ---
 
-## 4. Formas, Espaçamento & Movimento
+## 4. Formas, Hierarquia & Disciplina Anti-Card-itis
 
-- **Raios de borda:** `sm: 6px` (botões, inputs, badges técnicos), `DEFAULT: 8px` / `md: 10px` (cards e painéis), `full: 9999px` (pills de condições e tags de cena).
+- **Superfícies & Filetes no lugar de Cards:** painéis estruturais (cabeçalho, barra lateral, diário narrativo) são separados por **mudança tonal** (`#0F0E0D` vs `#171513`) e **linhas finas de `1px`** (`outline-variant`), sem caixas flutuantes aninhadas.
+- **Narração sem "balões de chat":** a prosa em `Spectral` flui direto sobre `surface` (`#0F0E0D`), separada por respiro tipográfico e filetes sutis.
+- **Cards reservados para ação:** bordas fechadas e destaque em latão (`primary`) ficam restritos a blocos interativos ou críticos (ex.: *Pending Roll* e seleção de campanhas).
+- **Raios de borda secos e arquitetônicos:** `0px` em painéis estruturais; `2px` (`sm`) em badges técnicos, tags e inputs; `4px` (`DEFAULT` / `md`) em botões e cards de ação; `6px` (`lg`) no máximo para containers maiores (evitar `rounded-full` em excesso).
 - **Layout da Mesa (1280px+):** Barra superior `52px` + 3 colunas assimétricas (`280px` Ficha | `minmax(540px, 1fr)` Palco Central | `300px` Combate/Cena/Lorebook).
 - **Transições:** `120ms ease-out` para mudanças de estado/hover; `200ms cubic-bezier(0.2, 0, 0, 1)` para entrada de superfícies e logs.
 

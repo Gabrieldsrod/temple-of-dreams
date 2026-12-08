@@ -158,10 +158,10 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-              <Card className="p-6 flex flex-col gap-3 h-full">
-                <div className="w-10 h-10 rounded-sm bg-primary-container border border-primary/40 flex items-center justify-center text-primary">
-                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-outline-variant border border-outline-variant bg-surface">
+              <article className="p-6 flex flex-col gap-3">
+                <div className="w-9 h-9 rounded-[2px] bg-primary-container border border-primary/40 flex items-center justify-center text-primary">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h3 className="font-title text-base font-semibold text-on-surface">
                   Mestre IA Editorial
@@ -171,11 +171,11 @@ export default function HomePage() {
                   consequências das tags da cena e sustenta o ritmo dramático
                   sem poluição visual.
                 </p>
-              </Card>
+              </article>
 
-              <Card className="p-6 flex flex-col gap-3 h-full">
-                <div className="w-10 h-10 rounded-sm bg-secondary-container border border-secondary/40 flex items-center justify-center text-on-secondary-container">
-                  <Calculator className="h-5 w-5" aria-hidden="true" />
+              <article className="p-6 flex flex-col gap-3">
+                <div className="w-9 h-9 rounded-[2px] bg-secondary-container border border-secondary/40 flex items-center justify-center text-on-secondary-container">
+                  <Calculator className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h3 className="font-title text-base font-semibold text-on-surface">
                   Motor Determinístico
@@ -185,11 +185,11 @@ export default function HomePage() {
                   espaço de magia passa por código exato em D&amp;D 2024, com
                   log técnico transparente.
                 </p>
-              </Card>
+              </article>
 
-              <Card className="p-6 flex flex-col gap-3 h-full">
-                <div className="w-10 h-10 rounded-sm bg-warning-container border border-warning/40 flex items-center justify-center text-on-warning-container">
-                  <Clock className="h-5 w-5" aria-hidden="true" />
+              <article className="p-6 flex flex-col gap-3">
+                <div className="w-9 h-9 rounded-[2px] bg-warning-container border border-warning/40 flex items-center justify-center text-on-warning-container">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h3 className="font-title text-base font-semibold text-on-surface">
                   Combate &amp; Relógios
@@ -199,7 +199,7 @@ export default function HomePage() {
                   da cena e relógios de ameaça sempre visíveis ao lado do
                   diário.
                 </p>
-              </Card>
+              </article>
             </div>
           </div>
         </section>

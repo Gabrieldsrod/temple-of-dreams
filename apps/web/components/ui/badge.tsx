@@ -8,17 +8,17 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "rounded-sm bg-primary-container border-primary/40 text-on-primary-container font-mono",
+          "rounded-[2px] bg-primary-container border-primary/40 text-on-primary-container font-mono",
         secondary:
-          "rounded-sm bg-secondary-container border-secondary/40 text-on-secondary-container",
+          "rounded-[2px] bg-secondary-container border-secondary/40 text-on-secondary-container",
         warning:
-          "rounded-full bg-warning-container border-warning/40 text-on-warning-container px-3",
+          "rounded-[2px] bg-warning-container border-warning/40 text-on-warning-container px-2.5",
         destructive:
-          "rounded-sm bg-error-container border-error/40 text-on-error-container",
+          "rounded-[2px] bg-error-container border-error/40 text-on-error-container",
         mana:
-          "rounded-sm bg-mana-container border-mana/40 text-on-mana-container",
+          "rounded-[2px] bg-mana-container border-mana/40 text-on-mana-container",
         outline:
-          "rounded-full bg-surface-container border-outline-variant text-on-surface px-3",
+          "rounded-[2px] bg-surface-container border-outline-variant text-on-surface px-2.5",
       },
     },
     defaultVariants: {
