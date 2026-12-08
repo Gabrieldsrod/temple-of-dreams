@@ -80,9 +80,17 @@ export interface RulesetPlugin<TSheet = unknown> {
 
 ---
 
-## 4. Escopo Inicial do `ruleset-dnd2024` (M1)
-Para manter o MVP enxuto e jogável:
-- **Atributos e Modificadores:** FOR, DES, CON, INT, SAB, CAR + Bônus de Proficiência por nível.
-- **Criação de Ficha (Níveis 1–3):** Modos `GUIDED` (regras SRD 5.2) e `HOMEBREW` (livre).
-- **Combate Base:** Iniciativa, CA (sem armadura, leve, média, pesada + escudo), ataques corpo a corpo/distância, vantagem/desvantagem, acerto crítico (dobra dados de dano), condições básicas (`PRONE`, `POISONED`, `RESTRAINED`, `UNCONSCIOUS`) e testes contra morte.
-- **Descansos:** Descanso Curto (Dados de Vida) e Descanso Longo (recuperação de HP e espaços de magia).
+## 4. Escopo do `core-engine` e `ruleset-dnd2024` (M1 -> M4)
+Para manter o núcleo determinístico 100% testado antes de ligar na UI ou na IA:
+- **`core-engine` (M1):**
+  - Parser e rolador de dados (`1d20`, `2d20kh1`, `2d20kl1`, `4d6kh3`, críticos/falhas críticas e modificadores).
+  - Contrato `RulesetPlugin` + `RulesetRegistry`.
+  - Máquina de estados de turno (`FREE_PLAY`, `AWAITING_ROLL`, `COMBAT_ACTIVE`, `AI_GENERATING`), fila de iniciativa, rodadas e economia de ações.
+- **`ruleset-dnd2024` (M1):**
+  - **Schema Zod da Ficha:** atributos (FOR, DES, CON, INT, SAB, CAR), modificadores, proficiência, perícias, resistências, HP, CA, espaços de magia, inventário e condições.
+  - **Criação de Ficha (Níveis 1–3):** modos `GUIDED` (regras SRD 5.2) e `HOMEBREW` (livre).
+  - **Cálculos e Primitivas Mecânicas:** CA (sem armadura, leve, média, pesada + escudo), ataques, CD de magias, descansos curto/longo, condições básicas (`PRONE`, `POISONED`, `RESTRAINED`, `UNCONSCIOUS`), testes contra morte e primitivas (`MELEE_ATTACK`, `RANGED_ATTACK`, `SAVING_THROW`, `APPLY_CONDITION`, `STAT_MODIFIER`).
+  - **Seed Enxuto do SRD 5.2:** `seed-srd-mini.json` (4 classes, 4 espécies, equipamento básico, ~20 magias e ~10 monstros nível 1–3).
+- **Evolução (M3–M4):**
+  - **M3:** ETL completo do SRD 5.2 gravando bestiário, magias e itens em `compendium_entries`, mais regras de combate por zonas (`ZONE`).
+  - **M4:** Matemática espacial de Grid 2D no `core-engine` (alcance, cobertura, *A*\*) e implementação de um segundo cartucho (`packages/ruleset-*`, ex.: *Call of Cthulhu*, *Pathfinder* ou *Ordem Paranormal*).

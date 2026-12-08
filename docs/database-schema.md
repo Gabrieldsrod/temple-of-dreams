@@ -36,7 +36,7 @@ Instância jogável de uma campanha (estado vivo + máquina de estados do turno)
 - `status` (text, not null — `'ACTIVE' | 'PAUSED' | 'COMPLETED' | 'ARCHIVED'`)
 - `turn_phase` (text, not null — `'FREE_PLAY' | 'AWAITING_ROLL' | 'COMBAT_ACTIVE' | 'AI_GENERATING'`)
 - `pending_interaction` (jsonb, nullable — rolagem ou escolha pendente para sobreviver a F5)
-- `scene_state` (jsonb, not null — `{ location_id, description, tags: string[], clocks: [], active_map_id: uuid | null, party_position?: { node_id?: string, zone_id?: string, x?: number, y?: number } }`)
+- `scene_state` (jsonb, not null — `{ location_id, description, tags: string[], clocks: [], world_clock?: { day: number, time_of_day: string }, active_plot_nodes?: string[], active_map_id: uuid | null, party_position?: { node_id?: string, zone_id?: string, x?: number, y?: number } }`)
 - `last_seq` (integer, not null, default 0 — último número sequencial de `campaign_events`)
 - `version` (integer, not null, default 1 — controle de concorrência otimista)
 - `created_at` / `updated_at` (timestamptz)
@@ -96,18 +96,18 @@ Estado vivo do combate em andamento (no máximo 1 ativo por campanha).
 - `environment_tags` (jsonb, not null, default `'[]'`)
 - `updated_at` (timestamptz, default now)
 
-## 9. `world_entities` (Lorebook + Memória Vetorial)
-Fonte de verdade narrativa para impedir alucinação da IA.
+## 9. `world_entities` (Lorebook, Registro de Feitos & Memória Vetorial)
+Fonte de verdade narrativa e causal para impedir alucinação da IA e garantir que escolhas passadas do jogador gerem consequências reais na história.
 - `id` (uuid, PK)
 - `campaign_id` (uuid, FK -> `campaigns.id`, on delete cascade)
-- `entity_type` (text, not null — `'NPC' | 'LOCATION' | 'FACTION' | 'QUEST' | 'ITEM' | 'MEMORY'`)
-- `name` (text, not null)
-- `status` (text, not null, default `'ACTIVE'` — ex.: `'ALIVE'`, `'DEAD'`, `'COMPLETED'`)
+- `entity_type` (text, not null — `'NPC' | 'LOCATION' | 'FACTION' | 'QUEST' | 'ITEM' | 'DEED' | 'MEMORY'`)
+- `name` (text, not null — ex.: nome do NPC/local ou título curto do feito, como `"Poupou o Capitão Vane"`)
+- `status` (text, not null, default `'ACTIVE'` — ex.: `'ALIVE'`, `'DEAD'`, `'COMPLETED'`, ou para `DEED`: `'DORMANT' | 'TRIGGERED' | 'RESOLVED'`)
 - `summary` (text, not null)
-- `metadata` (jsonb, not null, default `'{}'` — lealdade, última localização, segredos)
+- `metadata` (jsonb, not null, default `'{}'` — lealdade, última localização, segredos; para `DEED`: `{ source_seq, session_number, impact_weight: 'MINOR' | 'MAJOR' | 'PIVOTAL', related_entity_ids: uuid[], faction_reputation_delta?: Record<string, number>, dormant_hook?: string }`)
 - `embedding` (vector(768), nullable — ajustável conforme modelo de embedding escolhido no M3)
 - `updated_at` (timestamptz, default now)
-- **Índices:** `(campaign_id, entity_type)` + índice HNSW em `embedding` (no M3).
+- **Índices:** `(campaign_id, entity_type, status)` + índice GIN em `metadata` (lookup causal rápido por `related_entity_ids`) + índice HNSW em `embedding` (no M3).
 
 ## 10. `maps` (Sistema Unificado de Mapas)
 Representa os três níveis espaciais na mesma estrutura hierárquica: Exploração (Mundo/Região), Zonas conectadas e Battlemap em Grid 2D Tático.
@@ -121,3 +121,19 @@ Representa os três níveis espaciais na mesma estrutura hierárquica: Exploraç
 - `fog_of_war` (jsonb, not null, default `'{}'` — áreas/nós revelados ou máscara de células visíveis)
 - `created_at` / `updated_at` (timestamptz, default now)
 - **Índice:** `(campaign_id, map_type)`
+
+## 11. `compendium_entries` (Compêndio SRD & Importação Privada de Livros)
+Catálogo estruturado de regras, bestiário, magias, itens, classes e espécies — unificando conteúdo oficial (ex.: SRD 5.2) e entradas privadas importadas de PDFs/homebrew por usuário.
+- `id` (uuid, PK)
+- `ruleset_id` (text, not null — ex.: `'dnd-2024'`)
+- `owner_id` (uuid, FK -> `users.id`, on delete cascade, nullable — `NULL` indica entrada oficial/pública do sistema; preenchido indica conteúdo privado do usuário)
+- `source_name` (text, not null — ex.: `'SRD 5.2'` ou título do livro/PDF importado)
+- `entry_type` (text, not null — `'CLASS' | 'SPECIES' | 'BACKGROUND' | 'FEAT' | 'SPELL' | 'MONSTER' | 'ITEM' | 'RULE'`)
+- `slug` (text, not null)
+- `name` (text, not null)
+- `summary` (text, nullable)
+- `data` (jsonb, not null — dados mecânicos estruturados e validados via Zod pelo respectivo `ruleset`)
+- `embedding` (vector(768), nullable — busca semântica pelo Mestre IA e pela UI no M3)
+- `is_official` (boolean, not null, default false)
+- `created_at` / `updated_at` (timestamptz, default now)
+- **Índices:** `(ruleset_id, entry_type)`, `(owner_id, ruleset_id)`, índice único por escopo (`(ruleset_id, entry_type, slug)` onde `owner_id IS NULL` e `(owner_id, ruleset_id, entry_type, slug)` onde `owner_id IS NOT NULL`), + índice HNSW em `embedding` (no M3).
