@@ -1,6 +1,7 @@
 import type {
   ExplorationMapConfig,
   ExplorationNode,
+  TacticalGridConfig,
   ZoneArea,
   ZoneMapConfig,
 } from '@temple-of-dreams/shared';
@@ -94,4 +95,32 @@ export function calculateGridDistanceFt(
   const dx = Math.abs(to.x - from.x);
   const dy = Math.abs(to.y - from.y);
   return Math.max(dx, dy) * cellSizeFt;
+}
+
+export function validateTacticalCellMove(params: {
+  config: TacticalGridConfig;
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+  occupiedCells?: ReadonlyArray<{ x: number; y: number }>;
+}): { distanceFt: number } {
+  const { config, from, to, occupiedCells = [] } = params;
+  if (to.x < 0 || to.x >= config.width || to.y < 0 || to.y >= config.height) {
+    throw new Error(`Cell (${to.x}, ${to.y}) is outside map bounds`);
+  }
+  const isBlocked = config.blocked_cells.some(
+    (c) => c.x === to.x && c.y === to.y,
+  );
+  if (isBlocked) {
+    throw new Error(`Cell (${to.x}, ${to.y}) is blocked by an obstacle`);
+  }
+  const isOccupied = occupiedCells.some((c) => c.x === to.x && c.y === to.y);
+  if (isOccupied) {
+    throw new Error(`Cell (${to.x}, ${to.y}) is occupied by another combatant`);
+  }
+  const distanceFt = calculateGridDistanceFt(
+    from,
+    to,
+    config.cell_size_ft ?? 5,
+  );
+  return { distanceFt };
 }

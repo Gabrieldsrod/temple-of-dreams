@@ -9,10 +9,16 @@ import {
 } from '@nestjs/common';
 import {
   advanceEncounterTurn,
+  applyCombatantHpDelta,
+  calculateGridDistanceFt,
+  consumeCombatantAction,
+  getActiveCombatant,
+  isEncounterResolved,
   moveExplorationNode,
   moveZone,
   rollD20,
   rollDice,
+  validateTacticalCellMove,
   type RulesetRegistry,
 } from '@temple-of-dreams/core-engine';
 import {
@@ -21,11 +27,15 @@ import {
   applyLongRest,
   applyShortRest,
   equipInventoryItem,
+  executePrimitive,
+  getAbilityModifier,
+  getProficiencyBonus,
   type Dnd2024Sheet,
 } from '@temple-of-dreams/ruleset-dnd2024';
 import {
   ExplorationMapConfigSchema,
   SceneStateSchema,
+  TacticalGridConfigSchema,
   ZoneMapConfigSchema,
   type CampaignEventType,
   type CreateCampaignRequest,
@@ -49,6 +59,12 @@ import {
   worldEntities,
 } from '../database/schema.js';
 import { RULESET_REGISTRY } from '../rulesets/rulesets.module.js';
+import {
+  EXPLORATION_NODE_SCENES,
+  EXPLORE_ACTIONS,
+  createSanctuaryEncounter,
+  resolveEnemyTurnsUntilPlayer,
+} from './solo-encounters.js';
 
 @Injectable()
 export class CampaignsService {
@@ -383,6 +399,15 @@ export class CampaignsService {
         .where(eq(worldEntities.campaignId, campaignId)),
     ]);
 
+    const visibleEntities = entities.filter((entity) => {
+      const meta = (entity.metadata ?? {}) as Record<string, unknown>;
+      if (meta.discovered === false) return false;
+      if (entity.status === 'DORMANT' || entity.status === 'HIDDEN') {
+        return false;
+      }
+      return true;
+    });
+
     return {
       role: member.role,
       campaign,
@@ -390,7 +415,7 @@ export class CampaignsService {
       characters: campaignCharacters,
       maps: campaignMaps,
       activeEncounter: encounterRows[0] ?? null,
-      worldEntities: entities,
+      worldEntities: visibleEntities,
       events: recentEvents,
     };
   }
@@ -448,6 +473,12 @@ export class CampaignsService {
       let eventPayload: Record<string, unknown> = {};
       let actorId: string | null = userId;
       let actorType: 'PLAYER' | 'CHARACTER' | 'SYSTEM' = 'PLAYER';
+      const extraEvents: Array<{
+        actorType: 'PLAYER' | 'CHARACTER' | 'SYSTEM';
+        actorId: string | null;
+        eventType: CampaignEventType;
+        payload: Record<string, unknown>;
+      }> = [];
 
       switch (command.type) {
         case 'NARRATIVE_INTENT': {
@@ -499,6 +530,24 @@ export class CampaignsService {
                 advantageState: campaign.pendingInteraction.advantageState,
               });
               eventPayload = { roll: rollResult, resolution };
+
+              const pendingReason = campaign.pendingInteraction.reason;
+              const matchedAction = Object.values(EXPLORE_ACTIONS).find(
+                (a) => a.reason === pendingReason,
+              );
+              if (matchedAction) {
+                const outcomeNarration = resolution.success
+                  ? matchedAction.successText
+                  : matchedAction.failureText;
+                if (outcomeNarration) {
+                  extraEvents.push({
+                    actorType: 'SYSTEM',
+                    actorId: null,
+                    eventType: 'GM_NARRATION',
+                    payload: { text: outcomeNarration },
+                  });
+                }
+              }
             }
             nextTurnPhase = 'FREE_PLAY';
             nextPendingInteraction = null;
@@ -544,11 +593,17 @@ export class CampaignsService {
               })
               .where(eq(maps.id, mapRecord.id));
 
+            const nodeScene = EXPLORATION_NODE_SCENES[move.node.id];
             nextSceneState = {
               ...campaign.sceneState,
               location_id: move.node.id,
+              description: nodeScene?.description ?? campaign.sceneState.description,
+              tags: nodeScene?.tags ?? campaign.sceneState.tags,
               active_map_id: mapRecord.id,
-              party_position: { node_id: move.node.id },
+              party_position: {
+                ...campaign.sceneState.party_position,
+                node_id: move.node.id,
+              },
             };
             eventType = 'MAP_MOVED';
             eventPayload = {
@@ -556,6 +611,14 @@ export class CampaignsService {
               targetNodeId: move.node.id,
               label: move.node.label,
             };
+            if (nodeScene?.description) {
+              extraEvents.push({
+                actorType: 'SYSTEM',
+                actorId: null,
+                eventType: 'GM_NARRATION',
+                payload: { text: nodeScene.description },
+              });
+            }
           } else if (command.targetZoneId) {
             const config = ZoneMapConfigSchema.parse(mapRecord.config);
             const move = moveZone(
@@ -576,20 +639,103 @@ export class CampaignsService {
               name: move.zone.name,
             };
           } else {
+            const targetX = command.targetX ?? 0;
+            const targetY = command.targetY ?? 0;
+            const gridConfig = TacticalGridConfigSchema.parse(mapRecord.config);
+            const fromX = campaign.sceneState.party_position?.x ?? 3;
+            const fromY = campaign.sceneState.party_position?.y ?? 4;
+
+            const [encounter] = await tx
+              .select()
+              .from(activeEncounters)
+              .where(eq(activeEncounters.campaignId, campaignId))
+              .limit(1);
+
+            const occupiedCells: Array<{ x: number; y: number }> = [];
+            if (encounter) {
+              const combatants =
+                encounter.initiativeOrder as EncounterCombatant[];
+              for (const c of combatants) {
+                if (c.kind === 'ENEMY' && c.hpCurrent > 0 && c.position) {
+                  occupiedCells.push({
+                    x: c.position.x ?? 0,
+                    y: c.position.y ?? 0,
+                  });
+                }
+              }
+            }
+
+            let distanceFt = 0;
+            try {
+              const validation = validateTacticalCellMove({
+                config: gridConfig,
+                from: { x: fromX, y: fromY },
+                to: { x: targetX, y: targetY },
+                occupiedCells,
+              });
+              distanceFt = validation.distanceFt;
+            } catch (err) {
+              throw new BadRequestException(
+                err instanceof Error ? err.message : 'Invalid tactical move',
+              );
+            }
+
+            if (encounter && distanceFt > 0) {
+              const encounterState = {
+                round: encounter.round,
+                activeTurnIndex: encounter.activeTurnIndex,
+                combatants: encounter.initiativeOrder as EncounterCombatant[],
+                environmentTags: encounter.environmentTags,
+              };
+              const activeCombatant = getActiveCombatant(encounterState);
+              if (activeCombatant.kind !== 'PLAYER') {
+                throw new BadRequestException('It is not your turn to move');
+              }
+
+              let afterMove;
+              try {
+                afterMove = consumeCombatantAction(
+                  encounterState,
+                  activeCombatant.id,
+                  'MOVEMENT',
+                  distanceFt,
+                );
+              } catch (err) {
+                throw new BadRequestException(
+                  err instanceof Error ? err.message : 'Insufficient movement',
+                );
+              }
+
+              const updatedCombatants = afterMove.combatants.map((c) =>
+                c.id === activeCombatant.id
+                  ? { ...c, position: { ...c.position, x: targetX, y: targetY } }
+                  : c,
+              );
+
+              await tx
+                .update(activeEncounters)
+                .set({
+                  initiativeOrder: updatedCombatants,
+                  updatedAt: new Date(),
+                })
+                .where(eq(activeEncounters.id, encounter.id));
+            }
+
             nextSceneState = {
               ...campaign.sceneState,
               active_map_id: mapRecord.id,
               party_position: {
                 ...campaign.sceneState.party_position,
-                x: command.targetX,
-                y: command.targetY,
+                x: targetX,
+                y: targetY,
               },
             };
             eventType = 'MAP_MOVED';
             eventPayload = {
               mapId: mapRecord.id,
-              x: command.targetX,
-              y: command.targetY,
+              x: targetX,
+              y: targetY,
+              distanceFt,
             };
           }
           break;
@@ -695,28 +841,514 @@ export class CampaignsService {
             throw new BadRequestException('No active encounter in campaign');
           }
 
-          const nextEncounter = advanceEncounterTurn({
+          let nextEncounter = advanceEncounterTurn({
             round: encounter.round,
             activeTurnIndex: encounter.activeTurnIndex,
             combatants: encounter.initiativeOrder as EncounterCombatant[],
             environmentTags: encounter.environmentTags,
           });
 
-          await tx
-            .update(activeEncounters)
-            .set({
-              round: nextEncounter.round,
-              activeTurnIndex: nextEncounter.activeTurnIndex,
-              initiativeOrder: nextEncounter.combatants,
-              updatedAt: new Date(),
-            })
-            .where(eq(activeEncounters.id, encounter.id));
+          const heroCombatant = nextEncounter.combatants.find(
+            (c) => c.kind === 'PLAYER',
+          );
+          const [tacticalMap] = await tx
+            .select()
+            .from(maps)
+            .where(
+              and(
+                eq(maps.campaignId, campaignId),
+                eq(maps.mapType, 'TACTICAL_GRID'),
+              ),
+            )
+            .limit(1);
+
+          const gridConfig = tacticalMap
+            ? TacticalGridConfigSchema.parse(tacticalMap.config)
+            : { width: 16, height: 9, cell_size_ft: 5, blocked_cells: [] };
+
+          let encounterEndedOutcome: 'VICTORY' | 'DEFEAT' | null = null;
+
+          if (heroCombatant) {
+            const enemyPhase = resolveEnemyTurnsUntilPlayer({
+              encounter: nextEncounter,
+              heroId: heroCombatant.id,
+              heroName: heroCombatant.name,
+              heroAc: heroCombatant.ac,
+              gridConfig,
+            });
+            nextEncounter = enemyPhase.encounter;
+
+            if (enemyPhase.heroDamageTaken > 0) {
+              const [heroChar] = await tx
+                .select()
+                .from(characters)
+                .where(eq(characters.id, heroCombatant.id))
+                .limit(1);
+
+              if (heroChar) {
+                const heroSheet = Dnd2024SheetSchema.parse(heroChar.sheetData);
+                const updatedHp = Math.max(
+                  0,
+                  heroSheet.hp.current - enemyPhase.heroDamageTaken,
+                );
+                const updatedHeroSheet: Dnd2024Sheet = {
+                  ...heroSheet,
+                  hp: { ...heroSheet.hp, current: updatedHp },
+                };
+                await tx
+                  .update(characters)
+                  .set({
+                    sheetData: updatedHeroSheet as unknown as Record<
+                      string,
+                      unknown
+                    >,
+                    updatedAt: new Date(),
+                  })
+                  .where(eq(characters.id, heroChar.id));
+              }
+            }
+
+            for (const log of enemyPhase.logs) {
+              extraEvents.push({
+                actorType: 'SYSTEM',
+                actorId: null,
+                eventType: 'STATE_MUTATED',
+                payload: {
+                  action: 'ENEMY_TURN',
+                  enemyName: log.enemyName,
+                  summary: log.summary,
+                  damage: log.damage ?? 0,
+                  hit: log.hit ?? false,
+                },
+              });
+            }
+
+            if (enemyPhase.resolution.resolved) {
+              encounterEndedOutcome =
+                enemyPhase.resolution.outcome === 'VICTORY'
+                  ? 'VICTORY'
+                  : 'DEFEAT';
+            }
+          }
+
+          if (encounterEndedOutcome) {
+            await tx
+              .delete(activeEncounters)
+              .where(eq(activeEncounters.id, encounter.id));
+            nextTurnPhase = 'FREE_PLAY';
+            extraEvents.push({
+              actorType: 'SYSTEM',
+              actorId: null,
+              eventType: 'COMBAT_ENDED',
+              payload: {
+                outcome: encounterEndedOutcome,
+                summary:
+                  encounterEndedOutcome === 'VICTORY'
+                    ? 'Todos os inimigos foram derrotados! A Nave Submersa está segura.'
+                    : 'Seu personagem caiu inconsciente! Use Descanso Longo na ficha para se recuperar.',
+              },
+            });
+          } else {
+            await tx
+              .update(activeEncounters)
+              .set({
+                round: nextEncounter.round,
+                activeTurnIndex: nextEncounter.activeTurnIndex,
+                initiativeOrder: nextEncounter.combatants,
+                updatedAt: new Date(),
+              })
+              .where(eq(activeEncounters.id, encounter.id));
+          }
 
           eventPayload = {
             action: 'END_TURN',
             endedBy: command.combatantId,
             round: nextEncounter.round,
             activeTurnIndex: nextEncounter.activeTurnIndex,
+          };
+          break;
+        }
+
+        case 'EXPLORE_ACTION': {
+          const actionDef = EXPLORE_ACTIONS[command.actionId];
+          if (!actionDef) {
+            throw new BadRequestException(
+              `Unknown exploration action "${command.actionId}"`,
+            );
+          }
+
+          if (actionDef.kind === 'NARRATION' && actionDef.narration) {
+            eventType = 'GM_NARRATION';
+            actorType = 'SYSTEM';
+            actorId = null;
+            eventPayload = {
+              text: actionDef.narration,
+              actionId: actionDef.actionId,
+            };
+
+            if (actionDef.actionId === 'TALK_ELIAS') {
+              const dormantQuests = await tx
+                .select()
+                .from(worldEntities)
+                .where(
+                  and(
+                    eq(worldEntities.campaignId, campaignId),
+                    eq(worldEntities.entityType, 'QUEST'),
+                    eq(worldEntities.status, 'DORMANT'),
+                  ),
+                );
+              for (const quest of dormantQuests) {
+                const prevMeta = (quest.metadata ?? {}) as Record<
+                  string,
+                  unknown
+                >;
+                await tx
+                  .update(worldEntities)
+                  .set({
+                    status: 'ACTIVE',
+                    metadata: { ...prevMeta, discovered: true },
+                    updatedAt: new Date(),
+                  })
+                  .where(eq(worldEntities.id, quest.id));
+              }
+            }
+          } else if (
+            actionDef.kind === 'SKILL_CHECK' &&
+            actionDef.skillId &&
+            actionDef.dc &&
+            actionDef.reason
+          ) {
+            nextTurnPhase = 'AWAITING_ROLL';
+            nextPendingInteraction = {
+              kind: 'SKILL_CHECK',
+              characterId: command.characterId,
+              skillId: actionDef.skillId,
+              dc: actionDef.dc,
+              advantageState: 'NORMAL',
+              reason: actionDef.reason,
+            };
+            eventType = 'ROLL_REQUESTED';
+            actorType = 'SYSTEM';
+            actorId = null;
+            eventPayload = {
+              skillId: actionDef.skillId,
+              dc: actionDef.dc,
+              reason: actionDef.reason,
+            };
+          }
+          break;
+        }
+
+        case 'START_ENCOUNTER': {
+          const [existing] = await tx
+            .select()
+            .from(activeEncounters)
+            .where(eq(activeEncounters.campaignId, campaignId))
+            .limit(1);
+          if (existing) {
+            throw new BadRequestException(
+              'Já existe um combate em andamento nesta campanha.',
+            );
+          }
+
+          const [char] = await tx
+            .select()
+            .from(characters)
+            .where(
+              and(
+                eq(characters.id, command.characterId),
+                eq(characters.campaignId, campaignId),
+              ),
+            )
+            .limit(1);
+          if (!char) {
+            throw new NotFoundException(
+              `Character "${command.characterId}" not found`,
+            );
+          }
+
+          const [tacticalMap] = await tx
+            .select()
+            .from(maps)
+            .where(
+              and(
+                eq(maps.campaignId, campaignId),
+                eq(maps.mapType, 'TACTICAL_GRID'),
+              ),
+            )
+            .limit(1);
+
+          const sheet = Dnd2024SheetSchema.parse(char.sheetData);
+          const { encounter: initialEncounter, initiativeRolls } =
+            createSanctuaryEncounter({
+              characterId: char.id,
+              characterName: char.name,
+              sheet,
+            });
+
+          const gridConfig = tacticalMap
+            ? TacticalGridConfigSchema.parse(tacticalMap.config)
+            : { width: 16, height: 9, cell_size_ft: 5, blocked_cells: [] };
+
+          let liveEncounter = initialEncounter;
+          const openingEnemyPhase = resolveEnemyTurnsUntilPlayer({
+            encounter: liveEncounter,
+            heroId: char.id,
+            heroName: char.name,
+            heroAc: sheet.derived?.armorClass ?? 10,
+            gridConfig,
+          });
+          liveEncounter = openingEnemyPhase.encounter;
+
+          if (openingEnemyPhase.heroDamageTaken > 0) {
+            const updatedHp = Math.max(
+              0,
+              sheet.hp.current - openingEnemyPhase.heroDamageTaken,
+            );
+            const updatedSheet: Dnd2024Sheet = {
+              ...sheet,
+              hp: { ...sheet.hp, current: updatedHp },
+            };
+            await tx
+              .update(characters)
+              .set({
+                sheetData: updatedSheet as unknown as Record<string, unknown>,
+                updatedAt: new Date(),
+              })
+              .where(eq(characters.id, char.id));
+          }
+
+          await tx.insert(activeEncounters).values({
+            campaignId,
+            mapId: tacticalMap?.id ?? null,
+            round: liveEncounter.round,
+            activeTurnIndex: liveEncounter.activeTurnIndex,
+            initiativeOrder: liveEncounter.combatants,
+            environmentTags: liveEncounter.environmentTags,
+          });
+
+          nextTurnPhase = 'COMBAT_ACTIVE';
+          nextPendingInteraction = null;
+          nextSceneState = {
+            ...campaign.sceneState,
+            location_id: 'santuario-submerso',
+            description:
+              EXPLORATION_NODE_SCENES['santuario-submerso']?.description ??
+              campaign.sceneState.description,
+            tags:
+              EXPLORATION_NODE_SCENES['santuario-submerso']?.tags ??
+              campaign.sceneState.tags,
+            active_map_id: tacticalMap?.id ?? campaign.sceneState.active_map_id,
+            party_position: {
+              ...campaign.sceneState.party_position,
+              node_id: 'santuario-submerso',
+              x: 3,
+              y: 4,
+            },
+          };
+
+          eventType = 'COMBAT_STARTED';
+          actorType = 'SYSTEM';
+          actorId = null;
+          eventPayload = {
+            round: liveEncounter.round,
+            initiativeRolls,
+            summary:
+              'Emboscada na Nave Submersa! Um Goblin Saqueador e um Acólito das Cinzas erguem suas armas entre as colunas alagadas.',
+          };
+
+          for (const log of openingEnemyPhase.logs) {
+            extraEvents.push({
+              actorType: 'SYSTEM',
+              actorId: null,
+              eventType: 'STATE_MUTATED',
+              payload: {
+                action: 'ENEMY_TURN',
+                enemyName: log.enemyName,
+                summary: log.summary,
+                damage: log.damage ?? 0,
+                hit: log.hit ?? false,
+              },
+            });
+          }
+          break;
+        }
+
+        case 'COMBAT_ATTACK': {
+          const [encounter] = await tx
+            .select()
+            .from(activeEncounters)
+            .where(eq(activeEncounters.campaignId, campaignId))
+            .limit(1);
+          if (!encounter) {
+            throw new BadRequestException('Nenhum combate ativo no momento.');
+          }
+
+          const [char] = await tx
+            .select()
+            .from(characters)
+            .where(
+              and(
+                eq(characters.id, command.characterId),
+                eq(characters.campaignId, campaignId),
+              ),
+            )
+            .limit(1);
+          if (!char) {
+            throw new NotFoundException(
+              `Character "${command.characterId}" not found`,
+            );
+          }
+
+          const encounterState = {
+            round: encounter.round,
+            activeTurnIndex: encounter.activeTurnIndex,
+            combatants: encounter.initiativeOrder as EncounterCombatant[],
+            environmentTags: encounter.environmentTags,
+          };
+
+          const activeCombatant = getActiveCombatant(encounterState);
+          if (activeCombatant.id !== char.id) {
+            throw new BadRequestException('Não é o turno deste personagem.');
+          }
+
+          const target = encounterState.combatants.find(
+            (c) => c.id === command.targetId,
+          );
+          if (!target || target.hpCurrent <= 0) {
+            throw new BadRequestException('Alvo inválido ou já derrotado.');
+          }
+
+          const heroPos = activeCombatant.position
+            ? {
+                x: activeCombatant.position.x ?? 3,
+                y: activeCombatant.position.y ?? 4,
+              }
+            : { x: 3, y: 4 };
+          const targetPos = target.position
+            ? { x: target.position.x ?? 8, y: target.position.y ?? 3 }
+            : { x: 8, y: 3 };
+          const distanceFt = calculateGridDistanceFt(heroPos, targetPos, 5);
+
+          if (distanceFt > 60) {
+            throw new BadRequestException(
+              `Alvo fora de alcance (${Math.round(distanceFt * 0.3)}m). Aproxime-se no Mapa de Combate.`,
+            );
+          }
+
+          let afterAction;
+          try {
+            afterAction = consumeCombatantAction(
+              encounterState,
+              char.id,
+              'ACTION',
+            );
+          } catch (err) {
+            throw new BadRequestException(
+              err instanceof Error ? err.message : 'Ação já utilizada neste turno.',
+            );
+          }
+
+          const sheet = Dnd2024SheetSchema.parse(char.sheetData);
+          const isMelee = distanceFt <= 5;
+          const equippedWeapon = (sheet.inventory ?? []).find(
+            (item) => item.category === 'WEAPON' && item.equipped,
+          );
+          const weaponName = isMelee
+            ? (equippedWeapon?.name ?? 'Ataque Corpo a Corpo')
+            : 'Ataque à Distância';
+          const damageFormula = isMelee ? '1d8+3' : '1d6+2';
+
+          const rawAttackRoll = rollD20(0, command.advantageState ?? 'NORMAL');
+          const exec = executePrimitive(
+            sheet,
+            isMelee
+              ? {
+                  type: 'MELEE_ATTACK',
+                  targetAc: target.ac,
+                  attackRoll: rawAttackRoll,
+                  damageFormula,
+                  damageType: 'slashing',
+                  weaponId: weaponName,
+                }
+              : {
+                  type: 'RANGED_ATTACK',
+                  targetAc: target.ac,
+                  attackRoll: rawAttackRoll,
+                  damageFormula,
+                  damageType: 'piercing',
+                  weaponId: weaponName,
+                },
+          );
+
+          const hpMutation = exec.resolution.mutations.find(
+            (m) => m.type === 'UPDATE_HP',
+          );
+          const damageDealt =
+            exec.resolution.success && hpMutation && hpMutation.type === 'UPDATE_HP'
+              ? Math.abs(hpMutation.delta)
+              : 0;
+          const afterDamage =
+            damageDealt > 0
+              ? applyCombatantHpDelta(afterAction, target.id, -damageDealt)
+              : afterAction;
+
+          const updatedTarget = afterDamage.combatants.find(
+            (c) => c.id === target.id,
+          );
+          const resolution = isEncounterResolved(afterDamage);
+
+          if (resolution.resolved) {
+            await tx
+              .delete(activeEncounters)
+              .where(eq(activeEncounters.id, encounter.id));
+            nextTurnPhase = 'FREE_PLAY';
+            extraEvents.push({
+              actorType: 'SYSTEM',
+              actorId: null,
+              eventType: 'COMBAT_ENDED',
+              payload: {
+                outcome: resolution.outcome,
+                summary:
+                  'Vitória! Todos os invasores da Nave Submersa foram derrotados.',
+              },
+            });
+          } else {
+            await tx
+              .update(activeEncounters)
+              .set({
+                initiativeOrder: afterDamage.combatants,
+                updatedAt: new Date(),
+              })
+              .where(eq(activeEncounters.id, encounter.id));
+          }
+
+          const attackAbilityMod = isMelee
+            ? getAbilityModifier(sheet.abilities.str)
+            : getAbilityModifier(sheet.abilities.dex);
+          const attackBonus = attackAbilityMod + getProficiencyBonus(sheet.level);
+          const adjustedRoll = {
+            ...rawAttackRoll,
+            formula: `${rawAttackRoll.formula}${attackBonus >= 0 ? `+${attackBonus}` : attackBonus}`,
+            modifier: attackBonus,
+            total: (rawAttackRoll.kept[0] ?? 0) + attackBonus,
+          };
+          eventType = 'DICE_ROLLED';
+          actorType = 'CHARACTER';
+          actorId = char.id;
+          eventPayload = {
+            roll: adjustedRoll,
+            attack: {
+              weaponName,
+              targetId: target.id,
+              targetName: target.name,
+              targetAc: target.ac,
+              hit: exec.resolution.success,
+              damage: damageDealt,
+              targetHpCurrent: updatedTarget?.hpCurrent ?? 0,
+              targetHpMax: target.hpMax,
+              targetDefeated: (updatedTarget?.hpCurrent ?? 0) <= 0,
+            },
           };
           break;
         }
@@ -744,7 +1376,7 @@ export class CampaignsService {
         }
       }
 
-      const nextSeq = campaign.lastSeq + 1;
+      let currentSeq = campaign.lastSeq + 1;
       const nextVersion = campaign.version + 1;
 
       const [savedEvent] = await tx
@@ -752,7 +1384,7 @@ export class CampaignsService {
         .values({
           campaignId,
           sessionId: openSession.id,
-          seq: nextSeq,
+          seq: currentSeq,
           actorType,
           actorId,
           eventType,
@@ -760,13 +1392,26 @@ export class CampaignsService {
         })
         .returning();
 
+      for (const extra of extraEvents) {
+        currentSeq += 1;
+        await tx.insert(campaignEvents).values({
+          campaignId,
+          sessionId: openSession.id,
+          seq: currentSeq,
+          actorType: extra.actorType,
+          actorId: extra.actorId,
+          eventType: extra.eventType,
+          payload: extra.payload,
+        });
+      }
+
       const [updatedCampaign] = await tx
         .update(campaigns)
         .set({
           turnPhase: nextTurnPhase,
           pendingInteraction: nextPendingInteraction,
           sceneState: nextSceneState,
-          lastSeq: nextSeq,
+          lastSeq: currentSeq,
           version: nextVersion,
           updatedAt: new Date(),
         })

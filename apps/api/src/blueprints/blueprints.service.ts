@@ -45,7 +45,19 @@ export class BlueprintsService implements OnModuleInit {
       .limit(1);
 
     if (existing[0]) {
-      return existing[0];
+      const [updated] = await db
+        .update(blueprints)
+        .set({
+          premise: OFFICIAL_SANTUARIO_BLUEPRINT.premise,
+          structure: OFFICIAL_SANTUARIO_BLUEPRINT.structure as unknown as Record<
+            string,
+            unknown
+          >,
+          updatedAt: new Date(),
+        })
+        .where(eq(blueprints.id, existing[0].id))
+        .returning();
+      return updated ?? existing[0];
     }
 
     const [created] = await db

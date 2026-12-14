@@ -41,7 +41,7 @@ export const OFFICIAL_SANTUARIO_BLUEPRINT = {
         parent_map_key: null,
         name: 'Costa das Cinzas — Mapa de Exploração',
         map_type: 'REGION',
-        image_url: null,
+        image_url: '/maps/costa-cinzenta-region.jpg',
         config: {
           default_node_id: 'vila-oakhaven',
           nodes: [
@@ -79,6 +79,25 @@ export const OFFICIAL_SANTUARIO_BLUEPRINT = {
           revealed_node_ids: ['vila-oakhaven', 'estrada-neblina'],
         },
       },
+      {
+        key: 'santuario-nave-tatico',
+        parent_map_key: 'costa-cinzenta',
+        name: 'Nave Submersa — Battlemap Tático',
+        map_type: 'TACTICAL_GRID',
+        image_url: '/maps/santuario-nave-battlemap.jpg',
+        config: {
+          width: 16,
+          height: 9,
+          cell_size_ft: 5,
+          blocked_cells: [
+            { x: 4, y: 2 },
+            { x: 4, y: 6 },
+            { x: 10, y: 2 },
+            { x: 10, y: 6 },
+          ],
+        },
+        fog_of_war: {},
+      },
     ],
     initialEntities: [
       {
@@ -86,9 +105,10 @@ export const OFFICIAL_SANTUARIO_BLUEPRINT = {
         name: 'Cronista Elias',
         status: 'ALIVE',
         summary:
-          'Guardião idoso dos arquivos de Oakhaven que contratou o aventureiro para investigar o recuo das águas.',
+          'Guardião idoso dos arquivos de Oakhaven que aguarda na praça junto ao mapa da costa.',
         metadata: {
           location_id: 'vila-oakhaven',
+          discovered: true,
           voice_style: 'Voz pausada e grave, escolhe palavras precisas, observa detalhes',
           motivation: 'Descobrir o destino dos dois batedores enviados ao santuário',
         },
@@ -96,11 +116,12 @@ export const OFFICIAL_SANTUARIO_BLUEPRINT = {
       {
         entityType: 'QUEST',
         name: 'Os Batedores do Santuário',
-        status: 'ACTIVE',
+        status: 'DORMANT',
         summary:
-          'Seguir pela Estrada da Neblina até o Santuário das Cinzas Submersas e encontrar pistas dos batedores desaparecidos.',
+          'Seguir pela Estrada da Neblina até as falésias e descobrir o que aconteceu com os dois batedores desaparecidos.',
         metadata: {
           plot_node: 'encontrar-batedores-desaparecidos',
+          discovered: false,
         },
       },
     ],

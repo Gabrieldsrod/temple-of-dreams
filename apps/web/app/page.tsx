@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookOpen, Calculator, Clock, Dices } from "lucide-react";
 import { ApiHealthPanel } from "@/components/api-health-panel";
 import { Badge } from "@/components/ui/badge";
@@ -60,14 +61,14 @@ export default function HomePage() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <a href="#como-funciona">
+            <Link href="/login">
               <Button variant="outline" size="sm">
-                Ver Arquitetura
+                Entrar
               </Button>
-            </a>
-            <a href="#status-api">
+            </Link>
+            <Link href="/campaigns">
               <Button size="default">Iniciar Campanha</Button>
-            </a>
+            </Link>
           </div>
         </div>
       </header>

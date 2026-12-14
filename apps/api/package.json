@@ -27,6 +27,7 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.139",
     "@nestjs/common": "^12.0.1",
     "@nestjs/core": "^12.0.1",
     "@nestjs/observe": "^0.3.0",
@@ -34,11 +35,13 @@
     "@temple-of-dreams/core-engine": "workspace:*",
     "@temple-of-dreams/ruleset-dnd2024": "workspace:*",
     "@temple-of-dreams/shared": "workspace:*",
+    "ai": "^7.1.5",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",

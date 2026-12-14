@@ -68,6 +68,26 @@ export const SubmitActionCommandSchema = z.discriminatedUnion('type', [
     expectedVersion: z.number().int().min(1),
     characterId: z.uuid(),
   }),
+  z.object({
+    type: z.literal('EXPLORE_ACTION'),
+    expectedVersion: z.number().int().min(1),
+    characterId: z.uuid(),
+    actionId: z.string().min(1),
+  }),
+  z.object({
+    type: z.literal('START_ENCOUNTER'),
+    expectedVersion: z.number().int().min(1),
+    characterId: z.uuid(),
+    encounterKey: z.string().min(1).optional(),
+  }),
+  z.object({
+    type: z.literal('COMBAT_ATTACK'),
+    expectedVersion: z.number().int().min(1),
+    characterId: z.uuid(),
+    targetId: z.string().min(1),
+    weaponId: z.string().min(1).optional(),
+    advantageState: AdvantageStateSchema.optional(),
+  }),
 ]).superRefine((command, ctx) => {
   if (command.type !== 'MOVE_PARTY') {
     return;

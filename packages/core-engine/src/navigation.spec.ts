@@ -4,6 +4,7 @@ import {
   calculateGridDistanceFt,
   moveExplorationNode,
   moveZone,
+  validateTacticalCellMove,
 } from './navigation.js';
 
 describe('core-engine spatial navigation', () => {
@@ -49,5 +50,48 @@ describe('core-engine spatial navigation', () => {
     expect(() =>
       calculateGridDistanceFt({ x: 0, y: 0 }, { x: 1, y: 1 }, 0),
     ).toThrow();
+  });
+
+  it('validates tactical grid cell moves against bounds, blocked cells, and occupied cells', () => {
+    const grid = {
+      width: 16,
+      height: 9,
+      cell_size_ft: 5,
+      blocked_cells: [{ x: 4, y: 2 }],
+    };
+
+    expect(
+      validateTacticalCellMove({
+        config: grid,
+        from: { x: 3, y: 4 },
+        to: { x: 5, y: 4 },
+        occupiedCells: [{ x: 11, y: 3 }],
+      }).distanceFt,
+    ).toBe(10);
+
+    expect(() =>
+      validateTacticalCellMove({
+        config: grid,
+        from: { x: 3, y: 4 },
+        to: { x: 4, y: 2 },
+      }),
+    ).toThrow(/blocked/i);
+
+    expect(() =>
+      validateTacticalCellMove({
+        config: grid,
+        from: { x: 3, y: 4 },
+        to: { x: 11, y: 3 },
+        occupiedCells: [{ x: 11, y: 3 }],
+      }),
+    ).toThrow(/occupied/i);
+
+    expect(() =>
+      validateTacticalCellMove({
+        config: grid,
+        from: { x: 3, y: 4 },
+        to: { x: 16, y: 0 },
+      }),
+    ).toThrow(/outside/i);
   });
 });
